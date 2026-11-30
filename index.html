@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>숙박업 인허가 레이더 · 관광숙박업 등록 현황과 제도 동향</title>
+<meta name="description" content="호스텔업·한옥체험업·외국인관광도시민박업 신규 등록 현황과 관광숙박업 제도 동향(입법예고·법령해석례·자치법규)을 한 화면에서 봅니다.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 20h18"/><path d="M5 20V11l7-5 7 5v9"/><path d="M10 20v-5h4v5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>숙박업 인허가 레이더</strong>
+        <em>LODGING RADAR</em>
+      </span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab is-active" role="tab" data-tab="registrations" aria-selected="true">숙박업 신규 등록 현황</button>
+      <button class="tab" role="tab" data-tab="weekly" aria-selected="false">주간 비교</button>
+      <button class="tab" role="tab" data-tab="library" aria-selected="false">제도 자료실</button>
+    </nav>
+
+    <div class="appbar-date">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span id="todayLabel">—</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════════════ TAB 1 · 숙박업 신규 등록 현황 ══════════════════ -->
+  <section class="view is-active" id="view-registrations" role="tabpanel" aria-labelledby="tab-registrations">
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>숙박업 신규 등록 현황</h1>
+        <p class="lede">서울과 전국의 호스텔·한옥체험업·외국인관광도시민박업 신규 등록을<br class="pc">월별, 연도별, 지역별로 확인하세요.</p>
+      </div>
+
+      <div class="seg seg-scope" role="group" aria-label="조회 범위">
+        <button class="seg-btn is-active" data-scope="seoul" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-4h4v4"/></svg>
+          서울
+        </button>
+        <button class="seg-btn" data-scope="national" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          전국
+        </button>
+      </div>
+
+      <div class="control-row">
+        <label class="ctl"><span>연도</span>
+          <div class="select-wrap"><select id="yearSel" aria-label="연도"></select></div>
+        </label>
+        <label class="ctl"><span>월</span>
+          <div class="select-wrap"><select id="monthSel" aria-label="월"></select></div>
+        </label>
+        <button class="btn btn-ghost" id="refreshBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+          원본 새로고침
+        </button>
+      </div>
+
+      <figure class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <figcaption>
+          <p class="hero-kicker">— LODGING REGISTRATIONS</p>
+          <h2 id="heroTitle">서울 숙박업 등록 현황</h2>
+          <p class="hero-meta" id="heroMeta">— </p>
+        </figcaption>
+      </figure>
+
+      <div class="filter-row">
+        <label class="field"><span>집계 출처</span>
+          <div class="select-wrap"><select id="sourceSel" aria-label="집계 출처">
+            <option value="mois">행정안전부</option>
+          </select></div>
+        </label>
+        <label class="field"><span>자치구</span>
+          <div class="select-wrap"><select id="districtSel" aria-label="자치구"></select></div>
+        </label>
+        <label class="field"><span>업종</span>
+          <div class="select-wrap"><select id="typeSel" aria-label="업종"></select></div>
+        </label>
+        <p class="asof" id="asofLine">— </p>
+      </div>
+
+      <div class="cards" id="summaryCards"></div>
+
+      <section class="panel chart-panel" aria-labelledby="chartTitle">
+        <header class="panel-head">
+          <h3 id="chartTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V9M10 20V5M16 20v-7M22 20H2"/></svg> <span id="chartHeading">2026년 월별 신규 등록</span></h3>
+          <div class="legend" id="chartLegend"></div>
+        </header>
+        <div class="chart" id="chart" role="img" aria-label="월별 신규 등록 막대 차트"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="tableHeading">
+        <header class="panel-head">
+          <h3 id="tableHeading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> <span id="tableTitle">자치구별 등록</span></h3>
+          <div class="seg seg-mini" role="group" aria-label="집계 기간">
+            <button class="seg-btn is-active" data-period="month">월간</button>
+            <button class="seg-btn" data-period="year">연간</button>
+          </div>
+        </header>
+        <div class="table-scroll">
+          <table class="district-table" id="districtTable"></table>
+        </div>
+        <button class="btn-more" id="districtMore" type="button" hidden>지역 더 보기</button>
+      </section>
+
+      <section class="panel" aria-labelledby="listHeading">
+        <header class="panel-head">
+          <h3 id="listHeading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/></svg> 등록 업소 <span class="count" id="listCount">0건</span></h3>
+        </header>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="searchInput" type="search" placeholder="업소명 또는 주소 검색" aria-label="업소명 또는 주소 검색" autocomplete="off">
+        </div>
+        <ul class="record-list" id="recordList"></ul>
+        <p class="empty" id="listEmpty" hidden>조건에 맞는 업소가 없습니다.</p>
+        <button class="btn-more" id="moreRecords" type="button" hidden>더 보기</button>
+      </section>
+
+      <p class="footnote">
+        출처 · <a href="https://safestay.visitkorea.or.kr/usr/mbkinfo/mbkinfo/mbkInfoSelectList.kto?currentMenuSn=16" target="_blank" rel="noopener">한국관광공사 세이프스테이 민박업소 인허가 정보</a>
+        (원천: 행정안전부 지방행정인허가데이터) · 수집 <span id="footCollected">—</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TAB 2 · 주간 비교 ══════════════════ -->
+  <section class="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly" hidden>
+    <div class="wrap">
+
+      <div class="page-head page-head-row">
+        <div>
+          <h1>주간 비교</h1>
+          <p class="lede">주간 등록·수정 내역과 이전 주 마감 시점의 기록을 비교하세요.</p>
+        </div>
+        <button class="btn btn-primary" id="weeklySourceBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          자료 등록
+        </button>
+      </div>
+
+      <div class="week-nav">
+        <button class="icon-btn" id="prevWeek" type="button" aria-label="이전 주">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <div class="week-label" id="weekLabel">—</div>
+        <button class="icon-btn" id="nextWeek" type="button" aria-label="다음 주">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="stat-row" id="weekStats"></div>
+
+      <section class="panel" aria-labelledby="changesHeading">
+        <header class="panel-head">
+          <h3 id="changesHeading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9l-2.5-2.5M20 16h-9l2.5 2.5"/></svg>
+            이전 주 대비 변경사항
+          </h3>
+        </header>
+        <p class="note" id="weekNote">—</p>
+        <ul class="change-list" id="changeList"></ul>
+      </section>
+
+      <p class="footnote">
+        신규 등록은 인허가일자가 해당 주에 속하는 건, 공식 발표는 국민참여입법센터·국가법령정보센터 게시일이 해당 주에 속하는 건입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TAB 3 · 제도 자료실 ══════════════════ -->
+  <section class="view" id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+    <div class="wrap">
+
+      <div class="page-head page-head-row">
+        <div>
+          <h1>제도 자료실</h1>
+          <p class="lede">공식 자료를 검색하고, 두 자료의 요건과 사업 영향을 비교하세요.</p>
+        </div>
+        <button class="btn btn-primary" id="librarySourceBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          자료 등록
+        </button>
+      </div>
+
+      <div class="panel search-panel">
+        <div class="search search-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="libSearch" type="search" placeholder="공고·법령명, 업종, 제도 분야 검색" aria-label="자료 검색" autocomplete="off">
+        </div>
+        <div class="filter-grid">
+          <span class="filter-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          </span>
+          <label class="field"><span class="sr">지역</span><div class="select-wrap"><select id="fRegion" aria-label="지역"></select></div></label>
+          <label class="field"><span class="sr">업종</span><div class="select-wrap"><select id="fType" aria-label="업종"></select></div></label>
+          <label class="field"><span class="sr">분야</span><div class="select-wrap"><select id="fField" aria-label="분야"></select></div></label>
+          <label class="field"><span class="sr">상태</span><div class="select-wrap"><select id="fStatus" aria-label="상태"></select></div></label>
+          <label class="field"><span class="sr">영향</span><div class="select-wrap"><select id="fImpact" aria-label="영향"></select></div></label>
+          <label class="field"><span class="sr">자료</span><div class="select-wrap"><select id="fKind" aria-label="자료 종류"></select></div></label>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="libHeading">
+        <header class="panel-head">
+          <h3 id="libHeading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v15H4zM14 5h6v15h-6z"/></svg> 자료 목록 · <span id="libCount">0건</span></h3>
+          <button class="btn btn-compare" id="compareBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9l-2.5-2.5M20 16h-9l2.5 2.5"/></svg>
+            선택 비교 <span id="compareCount">0/2</span>
+          </button>
+        </header>
+
+        <div class="lib-head-row">
+          <span>공고·법령명</span><span>지역</span><span>상태</span><span>예고·공포기간</span><span>원문</span>
+        </div>
+        <ul class="lib-list" id="libList"></ul>
+        <p class="empty" id="libEmpty" hidden>조건에 맞는 자료가 없습니다.</p>
+        <button class="btn-more" id="moreLib" type="button" hidden>더 보기</button>
+      </section>
+
+      <p class="footnote">
+        출처 · <a href="https://opinion.lawmaking.go.kr/gcom/ogLmPp" target="_blank" rel="noopener">국민참여입법센터 입법예고</a> ·
+        <a href="https://www.law.go.kr/LSW/expcSc.do?menuId=7&amp;subMenuId=51&amp;tabMenuId=237" target="_blank" rel="noopener">국가법령정보센터 법령해석례</a> ·
+        <a href="https://www.law.go.kr/LSW/ordinSc.do?menuId=3&amp;subMenuId=35&amp;tabMenuId=163" target="_blank" rel="noopener">자치법규</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>숙박업 인허가 레이더</strong> · 공개 공공데이터만으로 만든 대시보드입니다. 수치는 수집 시점의 원본을 그대로 집계합니다.</p>
+  </div>
+</footer>
+
+<!-- 모달 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle">비교</h2>
+      <button class="icon-btn" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

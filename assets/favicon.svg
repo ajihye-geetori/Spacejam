@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="숙박업 인허가 레이더">
+  <rect width="64" height="64" rx="16" fill="#1B4D3E"/>
+  <g fill="none" stroke="#EAF2EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 48h36"/>
+    <path d="M19 48V27l13-9 13 9v21"/>
+    <path d="M28 48V37h8v11"/>
+  </g>
+</svg>

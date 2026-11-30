@@ -1,0 +1,5 @@
+data/_detail_cache.json
+data/_policy_parts/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,71 @@
+name: Update lodging data
+
+# 매주 월요일 08:10 KST (= 일요일 23:10 UTC) 자동 갱신 + 수동 실행
+on:
+  schedule:
+    - cron: "10 23 * * 0"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "상세(주소) 전체 재수집"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect lodging registrations (SafeStay / KTO)
+        run: |
+          if [ "${{ github.event.inputs.full }}" = "true" ]; then
+            python3 scripts/fetch_lodging.py --full --workers 6
+          else
+            python3 scripts/fetch_lodging.py --workers 6
+          fi
+
+      - name: Collect policy items (입법예고 · 법령해석례 · 자치법규)
+        run: python3 scripts/fetch_policy.py
+
+      - name: Build app data (summary · records · weekly)
+        run: python3 scripts/build_data.py
+
+      - name: Prune old snapshots (keep last 3)
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          for pattern in ("data/snapshots/registrations-*.json", "data/snapshots/policies-*.json"):
+              files = sorted(glob.glob(pattern))
+              for f in files[:-3]:
+                  os.remove(f)
+                  print("removed", f)
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "lodging-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          rm -f data/_detail_cache.json
+          rm -rf data/_policy_parts
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(data): 자동 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M KST')"
+            git push
+          fi
