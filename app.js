@@ -457,8 +457,9 @@
       const sel = state.selected.includes(it.id);
       const typeChips = (it.types || []).slice(0, 2).map((t) =>
         `<span class="chip">${TYPE_SHORT[t] || t}</span>`).join("");
-      const impChips = (it.impacts || []).slice(0, 2).map((t) =>
-        `<span class="chip imp">${t}</span>`).join("");
+      const showField = it.field && it.field !== it.kind;
+      const impChips = (it.impacts || []).filter((t) => t !== it.kind).slice(0, 2)
+        .map((t) => `<span class="chip imp">${t}</span>`).join("");
       const statusCls = /진행|시행/.test(it.status) ? "" : "done";
       return `
         <li class="lib-item ${sel ? "is-sel" : ""}" data-id="${it.id}">
@@ -471,7 +472,7 @@
               <span class="lib-meta">
                 <span class="chip kind">${it.kind}</span>
                 <span>${escapeHtml(it.org || "-")}</span>
-                ${it.field ? `<span>· ${escapeHtml(it.field)}</span>` : ""}
+                ${showField ? `<span>· ${escapeHtml(it.field)}</span>` : ""}
                 ${typeChips}${impChips}
               </span>
             </span>
@@ -480,7 +481,7 @@
             <span class="lib-cell">${escapeHtml(it.region)}</span>
             <span class="lib-cell status ${statusCls}">${escapeHtml(it.status)}</span>
             <span class="lib-cell period">${escapeHtml(it.period_label)}</span>
-            <span class="lib-link">${it.url ? `<a href="${it.url}" target="_blank" rel="noopener">원문 ↗</a>` : "-"}</span>
+            <span class="lib-link">${it.url ? `<a href="${it.url}" target="_blank" rel="noopener">원문</a>` : "-"}</span>
           </div>
         </li>`;
     }).join("");
