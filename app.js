@@ -51,7 +51,7 @@
   /* ── helpers ─────────────────────────────────────────── */
   async function fetchJSON(path, bust = false) {
     const url = bust ? `${path}${path.includes("?") ? "&" : "?"}t=${Date.now()}` : path;
-    const res = await fetch(url, { cache: bust ? "no-store" : "default" });
+    const res = await fetch(url, { cache: bust ? "no-store" : "no-cache" });
     if (!res.ok) throw new Error(`${path} ${res.status}`);
     return res.json();
   }
@@ -220,7 +220,7 @@
         const h = Math.max(v > 0 ? 2 : 0, (v / max) * plotH);
         const yy = padT + plotH - h;
         g += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="${Math.min(4, barW / 2)}" fill="${d.meta.color}"/>`;
-        if (v > 0 && h >= 22) {
+        if (v > 0 && h >= 12) {
           g += `<text class="bar-label" x="${(x + barW / 2).toFixed(1)}" y="${(yy - 6).toFixed(1)}" text-anchor="middle">${v}</text>`;
         }
       });
