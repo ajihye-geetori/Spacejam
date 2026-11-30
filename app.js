@@ -220,7 +220,7 @@
         const h = Math.max(v > 0 ? 2 : 0, (v / max) * plotH);
         const yy = padT + plotH - h;
         g += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="${Math.min(4, barW / 2)}" fill="${d.meta.color}"/>`;
-        if (v > 0 && h >= 12) {
+        if (v > 0) {
           g += `<text class="bar-label" x="${(x + barW / 2).toFixed(1)}" y="${(yy - 6).toFixed(1)}" text-anchor="middle">${v}</text>`;
         }
       });
