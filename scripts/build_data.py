@@ -114,6 +114,8 @@ def build():
                          "rows": rows})
         print(f"records-{y}.json  {os.path.getsize(path)/1024:.0f} KB ({len(rows):,}건)")
 
+    KEY = ("숙박", "호스텔", "한옥", "민박", "관광진흥법")
+
     # ---------------- 주간 비교
     base = dt.date.fromisoformat(base_date)
     monday = base - dt.timedelta(days=base.weekday())
@@ -131,7 +133,9 @@ def build():
         end = start + dt.timedelta(days=6)
         s, e = start.isoformat(), end.isoformat()
         new_recs = [r for r in records if s <= (r.get("permit_date") or "") <= e]
-        published = [i for i in policy_items if s <= (i.get("period_start") or "") <= e]
+        published = [i for i in policy_items
+                     if s <= (i.get("period_start") or "") <= e
+                     and (i["kind"] != "법령해석례" or any(k in i["title"] for k in KEY))]
         modified = []
         if prev_sig is not None:
             cur_path = os.path.join(snap_dir, reg_snaps[-1])
@@ -179,8 +183,10 @@ def build():
             "울산광역시", "세종특별자치시", "경기도", "강원특별자치도", "충청북도", "충청남도",
             "전북특별자치도", "전남광주통합특별시", "전라남도", "경상북도", "경상남도",
             "제주특별자치도"]
+    relevant = [i for i in policy_items
+                if i["kind"] != "법령해석례" or any(k in i["title"] for k in KEY)]
     fields = []
-    for it in policy_items:
+    for it in relevant:
         kind = it["kind"]
         org = it.get("org", "")
         region = "전국"

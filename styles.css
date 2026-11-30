@@ -201,7 +201,7 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
 .asof{margin-left:auto;font-size:12.5px;color:var(--muted-2);white-space:nowrap}
 
 /* ── summary cards ─────────────────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .cards.one{grid-template-columns:minmax(0,1fr)}
 .s-card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -215,10 +215,10 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
 .s-ico.t1{background:var(--tan-100);color:var(--tan-dark)}
 .s-ico.t2{background:var(--blue-100);color:var(--blue)}
 .s-title{font-size:15px;font-weight:750;letter-spacing:-.02em}
-.s-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}
+.s-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;min-width:0}
 .s-row+.s-row{border-top:1px dashed var(--line-2);margin-top:6px;padding-top:9px}
 .s-label{font-size:12.5px;color:var(--muted);font-weight:600}
-.s-value{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.s-value{font-size:clamp(20px,2.1vw,26px);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--ink);white-space:nowrap}
 .s-value .u{font-size:12.5px;font-weight:600;color:var(--muted-2);margin-left:3px;letter-spacing:0}
 .s-card.t0 .s-value{color:var(--green)}
 .s-card.t1 .s-value{color:var(--tan-dark)}
