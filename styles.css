@@ -179,11 +179,11 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
 .hero-media{
   position:absolute;inset:0;
   background:url("./assets/hero-hanok.jpg") center 62%/cover no-repeat;
-  opacity:.95;
+  opacity:.95;filter:brightness(1.35) contrast(1.04) saturate(1.05);
 }
 .hero::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(100deg,rgba(16,48,39,.94) 0%,rgba(18,54,43,.82) 42%,rgba(20,60,48,.28) 78%,rgba(20,60,48,.12) 100%);
+  background:linear-gradient(100deg,rgba(16,48,39,.93) 0%,rgba(18,54,43,.74) 40%,rgba(20,60,48,.22) 72%,rgba(20,60,48,.04) 100%);
 }
 .hero figcaption{position:relative;z-index:1;padding:34px 36px;color:#fff}
 .hero-kicker{
