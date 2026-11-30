@@ -469,8 +469,15 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
   .search input{padding:11px 12px 11px 40px;font-size:14px}
 }
 @media (max-width:420px){
-  .cards{grid-template-columns:1fr}
-  .stat-row{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:8px}
+  .s-card{padding:13px 13px}
+  .s-head{gap:7px;margin-bottom:10px}
+  .s-ico{width:28px;height:28px;border-radius:9px}
+  .s-ico svg{width:15px;height:15px}
+  .s-title{font-size:13px}
+  .s-label{font-size:10.5px}
+  .s-value{font-size:19px}
+  .stat-row{grid-template-columns:1fr 1fr 1fr}
   .record-main{gap:9px}
   .r-end{font-size:11.5px}
 }
