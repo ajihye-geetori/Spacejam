@@ -176,7 +176,7 @@
         <article class="s-card ${t.cls}">
           <div class="s-head">
             <span class="s-ico ${t.cls}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg></span>
-            <span class="s-title">${t.key}</span>
+            <span class="s-title"><span class="full">${t.key}</span><span class="short">${t.short}</span></span>
           </div>
           <div class="s-row">
             <span class="s-label">${state.month}월 신규 등록</span>

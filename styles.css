@@ -215,6 +215,7 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
 .s-ico.t1{background:var(--tan-100);color:var(--tan-dark)}
 .s-ico.t2{background:var(--blue-100);color:var(--blue)}
 .s-title{font-size:15px;font-weight:750;letter-spacing:-.02em}
+.s-title .short{display:none}
 .s-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;min-width:0}
 .s-row+.s-row{border-top:1px dashed var(--line-2);margin-top:6px;padding-top:9px}
 .s-label{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -467,6 +468,10 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
   .modal-body{padding:16px}
   .control-row .btn{flex:1 1 100%;justify-content:center}
   .search input{padding:11px 12px 11px 40px;font-size:14px}
+}
+@media (max-width:520px){
+  .s-title .full{display:none}
+  .s-title .short{display:inline}
 }
 @media (max-width:420px){
   .cards{grid-template-columns:1fr 1fr;gap:8px}
