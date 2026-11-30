@@ -4,7 +4,8 @@
 한 화면에서 보는 정적 웹앱입니다. 빌드 도구 없이 `index.html` + `styles.css` + `app.js` + `data/*.json` 만으로 동작하며,
 GitHub Pages에 그대로 올릴 수 있습니다.
 
-- 주소: `https://<계정>.github.io/<저장소>/`
+- 배포 주소: **https://ajihye-geetori.github.io/Spacejam/**
+- 저장소: `ajihye-geetori/Spacejam` (public) — GitHub Pages 는 `gh-pages` 브랜치 루트를 배포합니다.
 - 화면: ① 숙박업 신규 등록 현황 ② 주간 비교 ③ 제도 자료실
 - 갱신: GitHub Actions 주 1회(월 08:10 KST) 자동 수집 · 커밋 (`.github/workflows/update-data.yml`)
 
@@ -78,6 +79,17 @@ python3 scripts/build_data.py           # 웹앱용 집계 파일 생성
 
 ## 배포
 
-1. 저장소 루트에 이 폴더의 파일을 올립니다(경로 유지: `data/`, `scripts/`, `.github/`).
-2. Settings → Pages → Source: `Deploy from a branch` → Branch: `main` / `/ (root)`.
-3. Actions 탭에서 `Update lodging data`를 한 번 수동 실행하면 데이터가 최신으로 갱신됩니다.
+1. 저장소 루트에 이 폴더의 파일을 올립니다(경로 유지: `data/`, `scripts/`).
+2. Settings → Pages → Source: `Deploy from a branch` → Branch: **`gh-pages`** / `/ (root)`.
+   (main 을 소스로 쓰려면 Branch 를 `main` 으로 바꾸고, 아래 워크플로의 gh-pages 푸시 줄을 지우면 됩니다.
+   현재는 Pickle 의 GitHub App 에 `pages` 권한이 없어 gh-pages 브랜치 푸시로 Pages 가 켜졌습니다.)
+3. 자동 갱신: `.github/workflows/update-data.yml` 이 필요합니다. 이 저장소에는 같은 파일이
+   **`ci/update-data.yml`** 로 들어 있습니다(Pickle 앱에 `Workflows` 권한이 없어 워크플로 경로로는 올릴 수 없었습니다).
+   GitHub 웹에서 그 내용으로 `.github/workflows/update-data.yml` 을 만들면 매주 월 08:10 KST 에 자동 갱신됩니다.
+
+## 자주 쓰는 확인
+
+```bash
+curl -sI https://ajihye-geetori.github.io/Spacejam/            # 배포 상태
+gh api repos/ajihye-geetori/Spacejam/pages --jq '.status,.html_url'
+```
