@@ -6,7 +6,7 @@
 <title>숙박업 인허가 레이더 · 등록 현황·제도 동향·단기임대(삼삼엠투) 분석</title>
 <meta name="description" content="호스텔업·한옥체험업·외국인관광도시민박업 신규 등록 현황과 관광숙박업 제도 동향, 그리고 전국 삼삼엠투(33m2) 단기임대 매물의 지역·가격·건물 경쟁 분석을 한 화면에서 봅니다.">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=20261203c">
+<link rel="stylesheet" href="./styles.css?v=20261203d">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -279,7 +279,10 @@
           <label class="field"><span>최소 평점</span><div class="select-wrap"><select id="r33Score" aria-label="최소 평점">
             <option value="0">전체</option><option value="4">4.0 이상</option><option value="4.3">4.3 이상</option><option value="4.5">4.5 이상</option>
           </select></div></label>
-          <button class="btn btn-ghost" id="r33Reset" type="button">조건 초기화</button>
+          <div class="r33-actions">
+            <button class="btn btn-ghost" id="r33Reset" type="button">조건 초기화</button>
+            <button class="btn btn-primary" id="r33Apply" type="button">조회</button>
+          </div>
         </div>
       </div>
 
@@ -382,7 +385,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="./app.js?v=20261203c"></script>
-<script src="./rooms33.js?v=20261203c"></script>
+<script src="./app.js?v=20261203d"></script>
+<script src="./rooms33.js?v=20261203d"></script>
 </body>
 </html>

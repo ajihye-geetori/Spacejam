@@ -421,28 +421,28 @@
     $("#r33Sido").addEventListener("change", async (e) => {
       state.sido = e.target.value;
       state.sigungu = "all";
+      if (state.sido) await ensureSido(state.sido);
+      fillSigungu();
+    });
+    $("#r33Apply").addEventListener("click", async () => {
+      state.sido = $("#r33Sido").value;
+      if (state.sido) await ensureSido(state.sido);
+      state.sigungu = $("#r33Sigungu").value || "all";
+      state.type = $("#r33Type").value;
+      state.bucket = $("#r33Bucket").value;
+      state.minScore = Number($("#r33Score").value);
       state.shown = 24;
       state.buildShown = 15;
       state.regionShown = 20;
-      if (state.sido) await ensureSido(state.sido);
       render();
+      $("#r33RegionHead").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    $("#r33Sigungu").addEventListener("change", (e) => {
-      state.sigungu = e.target.value;
-      state.shown = 24;
-      state.buildShown = 15;
-      renderBuildings();
-      renderRooms();
-      $("#r33CondNote").textContent = condText();
-    });
-    $("#r33Type").addEventListener("change", (e) => { state.type = e.target.value; state.shown = 24; renderRooms(); $("#r33CondNote").textContent = condText(); });
-    $("#r33Bucket").addEventListener("change", (e) => { state.bucket = e.target.value; state.shown = 24; renderRooms(); $("#r33CondNote").textContent = condText(); });
-    $("#r33Score").addEventListener("change", (e) => { state.minScore = Number(e.target.value); state.shown = 24; renderRooms(); $("#r33CondNote").textContent = condText(); });
-    $("#r33Reset").addEventListener("click", () => {
+    $("#r33Reset").addEventListener("click", async () => {
       state.sigungu = "all"; state.type = "all"; state.bucket = "all";
       state.minScore = 0; state.q = ""; state.shown = 24; state.buildShown = 15;
       $("#r33Type").value = "all"; $("#r33Bucket").value = "all"; $("#r33Score").value = "0";
       $("#r33Search").value = "";
+      if (state.sido) await ensureSido(state.sido);
       render();
     });
 
