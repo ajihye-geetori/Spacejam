@@ -302,7 +302,9 @@ def collect_details(listings, limit=4000, full=False, workers=12):
                 ex.shutdown(wait=False, cancel_futures=True)
                 break
             if i % 400 == 0:
-                _save_cache(cache, rooms)
+                # 작업 스레드가 cache를 계속 수정하므로, 저장은 스냅샷을 떠서 한다.
+                with lock:
+                    _save_cache(dict(cache), rooms)
                 el = time.time() - t0
                 print(f"  {i}/{len(queue)}건 · {i / max(el, 1e-9):.1f}건/s · 실패 {failed}", flush=True)
 
