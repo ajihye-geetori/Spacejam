@@ -127,8 +127,9 @@ def bucket_counts(values, buckets):
 def main():
     raw = load_json(SRC)
     if not raw:
-        print("원본이 없습니다. 먼저 scripts/fetch_33m2.py --list 를 실행하세요.", file=sys.stderr)
-        sys.exit(1)
+        # 수집이 막혔거나(403) 아직 안 돌았을 때: 기존 배포 데이터를 그대로 두고 정상 종료한다.
+        print("수집 원본(data/rooms33/_listings.json)이 없습니다. 기존 집계를 유지합니다.", file=sys.stderr)
+        return
     cache = (load_json(CACHE, {}) or {}).get("rooms", {}) or {}
     rooms_in = raw.get("rooms") or {}
     meta = raw.get("meta") or {}
