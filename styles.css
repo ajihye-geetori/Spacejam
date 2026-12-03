@@ -565,10 +565,11 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
   .r33-hero-note{text-align:left;white-space:normal}
   .r33-kpi{grid-template-columns:1fr 1fr;gap:9px}
   .r33-bars{grid-template-columns:1fr;gap:20px}
-  .r33-controls{gap:8px 12px}
-  .r33-controls .field{flex:1 1 44%}
-  .r33-controls .select-wrap,.r33-controls .select-wrap select{width:100%}
-  .r33-controls .btn{flex:1 1 100%;justify-content:center}
+  .r33-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .r33-controls .field{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+  .r33-controls .field>span{font-size:11.5px;white-space:nowrap}
+  .r33-controls .select-wrap,.r33-controls .select-wrap select{width:100%;min-width:0}
+  .r33-controls .btn{grid-column:1 / -1;justify-content:center}
   .r33-table .r33-bname{max-width:200px;font-size:12px}
 }
 
