@@ -470,14 +470,18 @@
           <span class="lab">플랫폼 수수료</span>
           <div class="chips" id="platChips">
             <button type="button" class="chip on" data-v="33m2">삼삼엠투 3.3%</button>
-            <button type="button" class="chip" data-v="airbnb">에어비앤비 3%</button>
-            <button type="button" class="chip" data-v="live">리브애니웨어 5%</button>
+            <button type="button" class="chip" data-v="airbnb">에어비앤비 17.05%</button>
+            <button type="button" class="chip" data-v="live">리브애니웨어 3.3%</button>
+            <button type="button" class="chip" data-v="booking">부킹닷컴 19.25%</button>
+            <button type="button" class="chip" data-v="zaritalk">자리톡 0%</button>
+            <button type="button" class="chip" data-v="naver">네이버예약 1.98%</button>
             <button type="button" class="chip" data-v="custom">직접입력</button>
           </div>
           <div class="fieldm" id="feeWrap" style="display:none; margin-top:8px">
             <input class="inp" id="pFee" type="number" min="0" step="0.1" inputmode="decimal" placeholder="3.3"><span class="suf">%</span>
           </div>
-          <div class="qhint">플랫폼 <b>정산서</b>에 찍힌 수수료율. 모르면 삼삼엠투 3.3% 그대로 두세요.</div>
+          <div class="qhint">플랫폼 <b>정산서</b>에 실제로 찍힌 호스트 부담률이에요(부가세·결제수수료 포함, 2026-12 실측).</div>
+          <div class="qhint">에어비앤비는 <b>2026-05-25 단일 수수료</b> 전환 뒤 확정된 예약부터 17.05%, 그 전 예약은 3.3%로 계산돼요.</div>
         </div>
 
         <div class="grid2">
@@ -549,7 +553,7 @@
 
         <div class="breakdown" id="breakdown">
           <div class="bdrow"><span>월 예상 매출</span><span class="bv" id="bRevenue">—</span></div>
-          <div class="bdrow"><span>플랫폼 수수료</span><span class="bv" id="bFee">—</span></div>
+          <div class="bdrow"><span>플랫폼 수수료 <span id="bFeeRate" style="font-size:11px;color:var(--muted);font-weight:600"></span></span><span class="bv" id="bFee">—</span></div>
           <div class="bdrow"><span>고정 운영비</span><span class="bv" id="bOp">—</span></div>
           <div class="bdrow"><span>월세</span><span class="bv" id="bRent">—</span></div>
           <div class="bdrow"><span>관리비</span><span class="bv" id="bMaint">—</span></div>
@@ -862,7 +866,7 @@ function toast(msg){
 /* =====================================================================
    STATE
    ===================================================================== */
-var PLATS = { '33m2': 3.3, 'airbnb': 3, 'live': 5 };
+var PLATS = { '33m2': 3.3, 'airbnb': 17.05, 'live': 3.3, 'booking': 19.25, 'zaritalk': 0, 'naver': 1.98 };
 var S = {
   name: '', type: '오피스텔(준신축)', parking: '있음', elevator: '있음',
   deposit: '', rent: '', maint: '', setup: '',
@@ -915,7 +919,6 @@ function syncSetupChips(){
   [].forEach.call($('setupChips').children, function(b){ b.classList.toggle('on', b.dataset.v === v); });
 }
 function toggleMode(){
-  var is4 = S.mode === '4w';
   var is4 = S.mode === '4w';
   if (is4 && !$('pWeek4').value && $('pWeek1').value){
     S.w4 = String(Math.round(nv('pWeek1') * S.mult)); $('pWeek4').value = S.w4;
@@ -1008,6 +1011,7 @@ function calc(){
   /* --- breakdown at target --- */
   $('bRevenue').textContent = hasSales ? won(w4 * occT) : '—';
   $('bFee').textContent = hasSales ? '-' + won(w4 * occT * fee) : '—';
+  $('bFeeRate').textContent = hasSales ? '(' + (Math.round(fee * 10000) / 100) + '%)' : '';
   $('bOp').textContent = '-' + won(opW);
   $('bRent').textContent = '-' + won(rentW);
   $('bMaint').textContent = '-' + won(maintW);
