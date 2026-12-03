@@ -589,3 +589,6 @@ select,input{font-family:inherit;font-size:inherit;color:inherit}
   .r33-type-row{grid-template-columns:72px minmax(0,1fr) 74px;gap:8px}
   .r33-type-fee{display:none}
 }
+
+/* hidden 속성이 display 규칙에 덮이지 않도록 */
+.btn-more[hidden]{display:none!important}

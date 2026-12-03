@@ -202,7 +202,7 @@
     table.innerHTML = head + `<tbody>${body}</tbody>`;
     const more = $("#r33RegionMore");
     more.hidden = rows.length <= state.regionShown;
-    more.textContent = `지역 더 보기 (${rows.length - state.regionShown}곳)`;
+    more.textContent = `지역 더 보기 (${Math.max(0, rows.length - state.regionShown)}곳)`;
   }
 
   function bucketsOf(values, buckets) {
@@ -328,7 +328,7 @@
       <tr>
         <td class="r33-bname">${esc(b.name)}</td>
         <td class="r33-n">${num(b.n)}</td>
-        <td class="r33-range">${man(b.min)}~${man(b.max)}만</td>
+        <td class="r33-range">${b.min === b.max ? `${man(b.min)}만` : `${man(b.min)}~${man(b.max)}만`}</td>
         <td>${won(b.med)}</td>
         <td>${scoreTxt(b.score)}<span class="d-sub">${num(b.scored)}건</span></td>
       </tr>`).join("")
@@ -341,7 +341,7 @@
       : `${scopeLabel}에는 2실 이상 등록된 건물이 없습니다.`;
     const more = $("#r33BuildMore");
     more.hidden = multi.length <= state.buildShown;
-    more.textContent = `건물 더 보기 (${multi.length - state.buildShown}곳)`;
+    more.textContent = `건물 더 보기 (${Math.max(0, multi.length - state.buildShown)}곳)`;
   }
 
   function filteredRooms() {
