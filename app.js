@@ -88,7 +88,7 @@
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", String(on));
     });
-    ["registrations", "weekly", "library"].forEach((name) => {
+    ["registrations", "weekly", "library", "rooms33"].forEach((name) => {
       const view = $(`#view-${name}`);
       const on = name === tab;
       view.hidden = !on;
@@ -97,6 +97,7 @@
     if (push) history.replaceState(null, "", `#${tab}`);
     if (tab === "weekly") renderWeekly();
     if (tab === "library") renderLibrary();
+    if (tab === "rooms33" && window.Rooms33) window.Rooms33.show();
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
 
@@ -771,7 +772,7 @@
     renderRegistrations();
 
     const hash = (location.hash || "").replace("#", "");
-    if (["registrations", "weekly", "library"].includes(hash)) setTab(hash, false);
+    if (["registrations", "weekly", "library", "rooms33"].includes(hash)) setTab(hash, false);
   }
 
   document.addEventListener("DOMContentLoaded", init);

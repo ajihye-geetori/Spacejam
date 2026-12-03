@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>숙박업 인허가 레이더 · 관광숙박업 등록 현황과 제도 동향</title>
-<meta name="description" content="호스텔업·한옥체험업·외국인관광도시민박업 신규 등록 현황과 관광숙박업 제도 동향(입법예고·법령해석례·자치법규)을 한 화면에서 봅니다.">
+<title>숙박업 인허가 레이더 · 등록 현황·제도 동향·단기임대(삼삼엠투) 분석</title>
+<meta name="description" content="호스텔업·한옥체험업·외국인관광도시민박업 신규 등록 현황과 관광숙박업 제도 동향, 그리고 전국 삼삼엠투(33m2) 단기임대 매물의 지역·가격·건물 경쟁 분석을 한 화면에서 봅니다.">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=20261130g">
+<link rel="stylesheet" href="./styles.css?v=20261203a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
@@ -29,6 +29,7 @@
       <button class="tab is-active" role="tab" data-tab="registrations" aria-selected="true">숙박업 신규 등록 현황</button>
       <button class="tab" role="tab" data-tab="weekly" aria-selected="false">주간 비교</button>
       <button class="tab" role="tab" data-tab="library" aria-selected="false">제도 자료실</button>
+      <button class="tab" role="tab" data-tab="rooms33" aria-selected="false">단기임대 분석</button>
     </nav>
 
     <div class="appbar-date">
@@ -242,6 +243,120 @@
       </p>
     </div>
   </section>
+  <!-- ══════════════════ TAB 4 · 단기임대(삼삼엠투) 분석 ══════════════════ -->
+  <section class="view" id="view-rooms33" role="tabpanel" aria-labelledby="tab-rooms33" hidden>
+    <div class="wrap">
+
+      <div class="page-head">
+        <h1>단기임대 분석 <span class="r33-src">삼삼엠투</span></h1>
+        <p class="lede">전국 삼삼엠투 공개 매물을 지역·건물·가격으로 뜯어봅니다. <br class="pc">같은 건물에 호실이 몇 개 올라와 있는지가 곧 경쟁 밀도입니다.</p>
+      </div>
+
+      <div class="r33-hero">
+        <div class="r33-hero-txt">
+          <p class="r33-kicker">— 33M2 SHORT-TERM RENTAL MARKET</p>
+          <p class="r33-hero-count"><span id="r33HeroRooms">—</span><em>건</em></p>
+          <p class="r33-hero-sub" id="r33HeroSub">전국 등록 매물 · —</p>
+        </div>
+        <div class="r33-hero-note">
+          <span>마지막 수집</span>
+          <strong id="r33AsOf">—</strong>
+        </div>
+      </div>
+
+      <div class="r33-kpi" id="r33Kpi"></div>
+
+      <div class="panel">
+        <header class="panel-head">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> 조회 조건</h3>
+          <p class="asof" id="r33CondNote">지역을 고르면 시군구·건물·매물까지 내려갑니다.</p>
+        </header>
+        <div class="r33-controls">
+          <label class="field"><span>시도</span><div class="select-wrap"><select id="r33Sido" aria-label="시도"></select></div></label>
+          <label class="field"><span>시군구</span><div class="select-wrap"><select id="r33Sigungu" aria-label="시군구"></select></div></label>
+          <label class="field"><span>건물유형</span><div class="select-wrap"><select id="r33Type" aria-label="건물유형"></select></div></label>
+          <label class="field"><span>1주 가격</span><div class="select-wrap"><select id="r33Bucket" aria-label="1주 가격대"></select></div></label>
+          <label class="field"><span>최소 평점</span><div class="select-wrap"><select id="r33Score" aria-label="최소 평점">
+            <option value="0">전체</option><option value="4">4.0 이상</option><option value="4.3">4.3 이상</option><option value="4.5">4.5 이상</option>
+          </select></div></label>
+          <button class="btn btn-ghost" id="r33Reset" type="button">조건 초기화</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="r33RegionHead">
+        <header class="panel-head">
+          <h3 id="r33RegionHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> <span id="r33RegionTitle">지역별 현황</span></h3>
+          <div class="seg seg-mini" role="group" aria-label="지역 단위">
+            <button class="seg-btn is-active" data-r33unit="sido">시도</button>
+            <button class="seg-btn" data-r33unit="sigungu">시군구</button>
+          </div>
+        </header>
+        <p class="note" id="r33RegionNote">행을 누르면 그 지역으로 조회 조건이 좁혀집니다.</p>
+        <div class="table-scroll">
+          <table class="district-table r33-table" id="r33RegionTable"></table>
+        </div>
+        <button class="btn-more" id="r33RegionMore" type="button" hidden>지역 더 보기</button>
+      </section>
+
+      <section class="panel" aria-labelledby="r33PriceHead">
+        <header class="panel-head">
+          <h3 id="r33PriceHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20V9M10 20V5M16 20v-7M22 20H2"/></svg> 가격 분포</h3>
+          <p class="asof" id="r33PriceNote">—</p>
+        </header>
+        <div class="r33-bars">
+          <div>
+            <h4 class="r33-bar-title">1주 임대료 <span>(관리비 별도)</span></h4>
+            <div class="r33-bar-list" id="r33BarsWeek"></div>
+          </div>
+          <div>
+            <h4 class="r33-bar-title">4주 총액 <span>(장기할인 반영, 관리비 포함)</span></h4>
+            <div class="r33-bar-list" id="r33BarsMonth"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="r33TypeHead">
+        <header class="panel-head">
+          <h3 id="r33TypeHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M4 21h16"/><path d="M12 21v-6"/></svg> 건물유형 · 방 구성</h3>
+          <p class="asof" id="r33TypeNote">—</p>
+        </header>
+        <div class="r33-types" id="r33TypeList"></div>
+        <div class="r33-roommix" id="r33RoomMix"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="r33BuildHead">
+        <header class="panel-head">
+          <h3 id="r33BuildHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/></svg> 같은 건물 경쟁 분석 <span class="count" id="r33BuildCount"></span></h3>
+          <p class="asof">같은 지번·건물에 올라온 호실 수 순</p>
+        </header>
+        <p class="note" id="r33BuildNote"></p>
+        <div class="table-scroll">
+          <table class="district-table r33-table" id="r33BuildTable"></table>
+        </div>
+        <button class="btn-more" id="r33BuildMore" type="button" hidden>건물 더 보기</button>
+      </section>
+
+      <section class="panel" aria-labelledby="r33RoomHead">
+        <header class="panel-head">
+          <h3 id="r33RoomHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V11l7-5 7 5v9"/><path d="M10 20v-5h4v5"/></svg> 매물 <span class="count" id="r33RoomCount">0건</span></h3>
+          <p class="asof" id="r33RoomSort">1주 임대료 낮은 순</p>
+        </header>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="r33Search" type="search" placeholder="매물명 · 건물 주소 검색" aria-label="매물명 또는 건물 주소 검색" autocomplete="off">
+        </div>
+        <ul class="r33-rooms" id="r33Rooms"></ul>
+        <p class="empty" id="r33Empty" hidden>조건에 맞는 매물이 없습니다.</p>
+        <button class="btn-more" id="r33RoomsMore" type="button" hidden>더 보기</button>
+      </section>
+
+      <p class="footnote">
+        출처 · <a href="https://web.33m2.co.kr/guest/search" target="_blank" rel="noopener">삼삼엠투(33m2) 공개 매물</a> · 수집 <span id="r33FootCollected">—</span><br>
+        예약현황(예약률)은 로그인 세션이 필요한 정보라 자동 수집에서 제외했습니다. 특정 지역·건물의 예약률은 요청하시면 그때 별도로 조회합니다.
+        임대인 이름 등 개인정보는 수집·표시하지 않습니다.
+      </p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -266,6 +381,7 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="./app.js?v=20261130g"></script>
+<script src="./app.js?v=20261203a"></script>
+<script src="./rooms33.js?v=20261203a"></script>
 </body>
 </html>

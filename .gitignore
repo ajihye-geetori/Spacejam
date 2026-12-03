@@ -3,3 +3,4 @@ data/_policy_parts/
 __pycache__/
 *.pyc
 .DS_Store
+data/rooms33/_listings.json
