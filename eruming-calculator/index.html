@@ -1216,8 +1216,8 @@ function loadChecks(){
 
 $('imMemo').addEventListener('input', persistChecks);
 $('resetCheck').addEventListener('click', function(){
-  flags = [false,false,false,false,false];
-  extra = [false,false,false,false];
+  for (var i = 0; i < flags.length; i++){ flags[i] = false; }
+  for (var j = 0; j < extra.length; j++){ extra[j] = false; }
   [].forEach.call($('flags').children, function(el){ el.classList.remove('on'); });
   [].forEach.call($('checks').children, function(el){ el.classList.remove('on'); });
   $('imMemo').value = '';
