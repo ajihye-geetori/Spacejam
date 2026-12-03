@@ -52,6 +52,15 @@ jobs:
       - name: Build app data (summary · records · weekly)
         run: python3 scripts/build_data.py
 
+      # 단기임대(삼삼엠투): 목록은 매번, 상세는 증분(하루 2,500건·동시 8). 실패해도 나머지 갱신은 계속한다.
+      - name: Collect 33m2 listings (단기임대)
+        continue-on-error: true
+        run: python3 scripts/fetch_33m2.py --all --limit 2500 --workers 8
+
+      - name: Build 33m2 data (단기임대 집계)
+        continue-on-error: true
+        run: python3 scripts/build_33m2.py
+
       - name: Prune old snapshots (keep last 3)
         run: |
           python3 - <<'PY'
@@ -69,6 +78,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           rm -f data/_detail_cache.json
           rm -rf data/_policy_parts
+          rm -f data/rooms33/_listings.json
           git add -A data
           if git diff --cached --quiet; then
             echo "변경 없음"

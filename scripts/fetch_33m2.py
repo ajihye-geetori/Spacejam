@@ -255,6 +255,8 @@ def collect_details(listings, limit=4000, full=False, workers=12):
         age = day - (c[6] if len(c) > 6 else 0)
         if price_changed or age >= (14 if not full else 9999):
             stale.append((age if not price_changed else 999, rid))
+    # 신규 등록 매물 우선, 그 다음 오래된 것부터
+    missing.sort(key=lambda rid: (0 if rooms[rid].get("isNew") else 1, rid))
     stale.sort(reverse=True)
     queue = missing + [rid for _, rid in stale]
     if not full and limit and len(queue) > limit:
@@ -267,19 +269,28 @@ def collect_details(listings, limit=4000, full=False, workers=12):
 
     done = 0
     failed = 0
+    streak = 0
+    stop = threading.Event()
     lock = threading.Lock()
     t0 = time.time()
 
     def work(rid):
-        nonlocal done, failed
+        nonlocal done, failed, streak
+        if stop.is_set():
+            return False
         try:
             k, v = _detail_one(rid)
             with lock:
                 cache[str(k)] = v
+                streak = 0
             return True
         except Exception:  # noqa: BLE001
             with lock:
                 failed += 1
+                streak += 1
+                # 연속 실패가 이어지면 서버가 우리를 막은 것 — 더 두들기지 않고 멈춘다.
+                if streak >= 25:
+                    stop.set()
             return False
 
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
@@ -287,6 +298,9 @@ def collect_details(listings, limit=4000, full=False, workers=12):
         for i, fut in enumerate(cf.as_completed(futs), 1):
             if fut.result():
                 done += 1
+            if stop.is_set():
+                ex.shutdown(wait=False, cancel_futures=True)
+                break
             if i % 400 == 0:
                 _save_cache(cache, rooms)
                 el = time.time() - t0
@@ -294,7 +308,7 @@ def collect_details(listings, limit=4000, full=False, workers=12):
 
     _save_cache(cache, rooms)
     print(f"상세 완료 {done}건 (실패 {failed}) · {time.time() - t0:.0f}s "
-          f"→ 캐시 {len(cache)}건", flush=True)
+          f"→ 캐시 {len(cache)}건" + (" · 연속 실패로 중단(서버 제한 추정, 다음 실행에서 이어짐)" if stop.is_set() else ""), flush=True)
 
 
 def _save_cache(cache, rooms):
@@ -320,8 +334,8 @@ def main():
     ap.add_argument("--all", action="store_true", help="목록 + 상세")
     ap.add_argument("--full", action="store_true", help="상세를 전체 재수집(최초 1회용)")
     ap.add_argument("--verify", action="store_true", help="시도×유형 교차 확인까지 수행(느림)")
-    ap.add_argument("--limit", type=int, default=4000, help="한 번에 받을 상세 건수(기본 4000)")
-    ap.add_argument("--workers", type=int, default=12, help="상세 동시 요청 수(기본 12)")
+    ap.add_argument("--limit", type=int, default=2500, help="한 번에 받을 상세 건수(기본 2500 · 많이 받으면 서버가 10~15분 차단)")
+    ap.add_argument("--workers", type=int, default=8, help="상세 동시 요청 수(기본 8 · 12 이상은 차단 위험)")
     args = ap.parse_args()
     if not (args.list or args.details or args.all):
         ap.print_help()

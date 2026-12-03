@@ -129,7 +129,8 @@
       return mm ? `${Number(mm[2])}. ${Number(mm[3])}. ${mm[4]}:${mm[5]}` : (iso || "—");
     };
     $("#r33AsOf").textContent = stamp(m.collected_at);
-    $("#r33FootCollected").textContent = `${stamp(m.collected_at)} (${m.base_date || "—"}) · 상세(평점) ${num(m.detail_covered)}건`;
+    $("#r33FootCollected").textContent = `${stamp(m.collected_at)} (${m.base_date || "—"}) · 상세(평점) ${num(m.detail_covered)}건` +
+      (S.kpi && S.kpi.rooms ? `(전체의 ${Math.round(m.detail_covered / S.kpi.rooms * 100)}%)` : "");
   }
 
   function renderKpi() {
