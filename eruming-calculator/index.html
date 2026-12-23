@@ -369,8 +369,8 @@
         <summary>처음이세요? 3단계면 끝나요</summary>
         <ol>
           <li><b>매물 광고</b>에서 보증금·월세·관리비를 그대로 적어요.</li>
-          <li><b>삼삼엠투</b>에서 같은 동네·비슷한 방 3개의 가격 평균을 <b>4주 가격</b>에 넣어요.</li>
-          <li>결과의 <b>🟢 🟡 🔴</b>만 보세요. 나머지 숫자는 ‘왜 그런지’ 근거예요.</li>
+          <li><b>삼삼엠투</b>에서 같은 동네·비슷한 방 3개의 <b>4주 가격</b> 평균을 넣고, 통신비(기본 3만 원)·예약 1건당 변동비(기본 27만 원)를 확인해요.</li>
+          <li>결과의 <b>판정</b>(진행 검토·조건 조정·재검토·즉시 불가)과 <b>BEP 예약률 50% 이하</b>를 먼저 보세요.</li>
         </ol>
       </details>
 
@@ -421,12 +421,45 @@
         </div>
         <div class="qhint">부동산 매물 광고에 적힌 보증금·월세 그대로. <b>협상 전 금액</b>으로 넣으세요.</div>
         <div style="height:11px"></div>
-        <label class="fl">
-          <span class="lab">관리비</span>
-          <div class="fieldm"><input class="inp" id="pMaint" type="number" min="0" step="1" inputmode="numeric" placeholder="10"><span class="suf">만</span></div>
-        </label>
-        <div class="qhint">광고의 관리비 그대로. <b>인터넷·TV·수도 포함</b>인지 꼭 확인하세요.</div>
-        <div style="height:11px"></div>
+        <div class="grid2">
+          <label class="fl">
+            <span class="lab">관리비</span>
+            <div class="fieldm"><input class="inp" id="pMaint" type="number" min="0" step="1" inputmode="numeric" placeholder="10"><span class="suf">만</span></div>
+          </label>
+          <label class="fl">
+            <span class="lab">통신·인터넷 등 <span class="hint">기타 고정비</span></span>
+            <div class="fieldm"><input class="inp" id="pOther" type="number" min="0" step="5000" inputmode="numeric" placeholder="30,000"><span class="suf">원</span></div>
+          </label>
+        </div>
+        <div class="qhint">관리비에 <b>인터넷·TV·수도 포함</b>인지 꼭 확인하세요. 통신·인터넷 등을 따로 내면 여기에 — 모르면 30,000원 그대로.</div>
+      </div>
+
+      <div class="card">
+        <h2>필수 탈락 확인 <span class="tag">하나라도 걸리면 즉시 불가</span></h2>
+        <div class="grid2">
+          <label class="fl">
+            <span class="lab">전대차 동의</span>
+            <select class="inp" id="pConsent">
+              <option>받음</option>
+              <option>협의 중</option>
+              <option>거절</option>
+              <option>미확인</option>
+            </select>
+          </label>
+          <label class="fl">
+            <span class="lab">법적 운영 가능</span>
+            <select class="inp" id="pLegal">
+              <option>가능</option>
+              <option>확인 필요</option>
+              <option>불가</option>
+            </select>
+          </label>
+        </div>
+        <div class="qhint"><b>전대차 동의 '거절'</b> 또는 <b>법적 운영 '불가'</b>(등록 불가 유형·위반건축물 시정명령·관리규정 금지)면 즉시 불가예요. 일반 위반 표기는 특약·리스크 확인 후 조건부 '가능'으로 보세요.</div>
+      </div>
+
+      <div class="card">
+        <h2>초기 투자 · 변동비</h2>
         <label class="fl">
           <span class="lab">초기 세팅비 <span class="hint">가구·비품·인테리어</span></span>
           <div class="fieldm"><input class="inp" id="pSetup" type="number" min="0" step="10" inputmode="numeric" placeholder="100"><span class="suf">만</span></div>
@@ -436,42 +469,59 @@
             <button type="button" class="chip" data-v="190">190만 풀세팅</button>
           </div>
         </label>
-        <div class="qhint">Vol.2 교재 기준 — <b>기본 100만 / 풀세팅 190만</b>. 처음이면 100만 그대로 두세요.</div>
+        <div class="qhint">Vol.2 교재 기준 — <b>기본 100만 / 표준 150만 / 풀세팅 190만</b>. 처음이면 100만 그대로 두세요.</div>
+        <div style="height:11px"></div>
+        <div class="grid2">
+          <label class="fl">
+            <span class="lab">중개보수 <span class="hint">만 원</span></span>
+            <div class="fieldm"><input class="inp" id="pBroker" type="number" min="0" step="1" inputmode="numeric" placeholder="30"><span class="suf">만</span></div>
+          </label>
+          <label class="fl">
+            <span class="lab">수리비 <span class="hint">만 원</span></span>
+            <div class="fieldm"><input class="inp" id="pRepair" type="number" min="0" step="1" inputmode="numeric" placeholder="50"><span class="suf">만</span></div>
+          </label>
+        </div>
+        <div style="height:11px"></div>
+        <div class="grid2">
+          <label class="fl">
+            <span class="lab">초기 공실 <span class="hint">일</span></span>
+            <div class="fieldm"><input class="inp" id="pVacDays" type="number" min="0" step="1" inputmode="numeric" placeholder="14"><span class="suf">일</span></div>
+          </label>
+          <label class="fl">
+            <span class="lab">예약 1건당 변동비 <span class="hint">청소·세탁·소모품</span></span>
+            <div class="fieldm"><input class="inp" id="pVar" type="number" min="0" step="10000" inputmode="numeric" placeholder="270,000"><span class="suf">원</span></div>
+          </label>
+        </div>
+        <div class="qhint">변동비는 <b>4주(28일) 예약 1건</b> 기준 — 청소·세탁 18만 + 소모품 9만 = <b>270,000원</b>이 기본값. 1~2주 예약이 잦으면 조정하세요.</div>
+        <div class="qhint">중개보수·수리비·초기 공실은 가정값이에요. 초기 공실 비용 = 고정비 × 공실일 ÷ 30.4.</div>
       </div>
 
       <div class="card">
-        <h2>예상 매출</h2>
+        <h2>예상 매출 <span class="tag">28일 → 월환산</span></h2>
         <div class="seg" id="modeSeg" style="margin-bottom:11px">
           <button type="button" data-v="4w" class="on">4주 가격으로 입력</button>
           <button type="button" data-v="1w">1주 단가로 입력</button>
         </div>
 
         <label class="fl" id="w4Field">
-          <span class="lab">4주 가격 <span class="hint">4주 합계 매출</span></span>
+          <span class="lab">4주(28일) 가격 <span class="hint">4주 합계 매출</span></span>
           <div class="fieldm"><input class="inp" id="pWeek4" type="number" min="0" step="10000" inputmode="numeric" placeholder="1,857,610"><span class="suf">원</span></div>
         </label>
         <div class="qhint" id="w4Hint">삼삼엠투에서 <b>같은 동네·비슷한 방 크기 상위 3개</b>의 4주 가격 평균</div>
         <label class="fl" id="w1Field" style="display:none">
           <span class="lab">1주 단가</span>
-          <div class="fieldm"><input class="inp" id="pWeek1" type="number" min="0" step="1000" inputmode="numeric" placeholder="290,000"><span class="suf">원</span></div>
+          <div class="fieldm"><input class="inp" id="pWeek1" type="number" min="0" step="1000" inputmode="numeric" placeholder="464,403"><span class="suf">원</span></div>
         </label>
-        <div class="qhint" id="w1Hint" style="display:none">삼삼엠투에서 <b>같은 동네·비슷한 방 크기 상위 3개</b> 1주 가격 평균을 적어보세요</div>
+        <div class="qhint" id="w1Hint" style="display:none">1주 단가 <b>× 4 = 28일(4주) 매출</b>. 4주 가격이 따로 있으면 4주 가격을 기준으로 보세요</div>
 
-        <div class="rowline">
-          <span class="l">1주 → 4주 환산</span>
-          <div class="seg" id="multSeg" style="width:150px">
-            <button type="button" data-v="4" class="on">×4 (28일)</button>
-            <button type="button" data-v="4.33">×4.33</button>
-          </div>
-        </div>
-        <div class="note" id="linkInfo" style="margin-top:-3px; margin-bottom:12px">4주 매출 기준으로 계산합니다.</div>
+        <div class="note" id="linkInfo" style="margin:-3px 0 12px">28일(4주) 매출 × 30.4/28 = 월환산 매출. 월세·관리비 같은 고정비는 30.4일 기준으로 비교합니다.</div>
 
         <div class="fl" style="margin-bottom:11px">
           <span class="lab">플랫폼 수수료</span>
           <div class="chips" id="platChips">
             <button type="button" class="chip on" data-v="33m2">삼삼엠투 3.3%</button>
-            
             <button type="button" class="chip" data-v="live">리브애니웨어 3.3%</button>
+            <button type="button" class="chip" data-v="airbnb">에어비앤비 17.05%</button>
             <button type="button" class="chip" data-v="booking">부킹닷컴 19.25%</button>
             <button type="button" class="chip" data-v="zaritalk">자리톡 0%</button>
             <button type="button" class="chip" data-v="naver">네이버예약 1.98%</button>
@@ -480,22 +530,14 @@
           <div class="fieldm" id="feeWrap" style="display:none; margin-top:8px">
             <input class="inp" id="pFee" type="number" min="0" step="0.1" inputmode="decimal" placeholder="3.3"><span class="suf">%</span>
           </div>
-          <div class="qhint">플랫폼 <b>정산서</b>에 실제로 찍힌 호스트 부담률이에요(부가세·결제수수료 포함, 2026-12 실측).</div>
-          
+          <div class="qhint">플랫폼 <b>정산서</b>에 실제로 찍힌 호스트 부담률이에요(부가세 포함, 2026-12 실측). 에어비앤비는 15.5%+부가세(2026년 단일 수수료).</div>
         </div>
 
-        <div class="grid2">
-          <label class="fl">
-            <span class="lab">고정 운영비 <span class="hint">청소·소모품 등</span></span>
-            <div class="fieldm"><input class="inp" id="pOp" type="number" min="0" step="10000" inputmode="numeric" placeholder="330,000"><span class="suf">원</span></div>
-          </label>
-          <label class="fl">
-            <span class="lab">목표 예약률</span>
-            <div class="fieldm"><input class="inp" id="pOcc" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="90"><span class="suf">%</span></div>
-          </label>
-        </div>
-        <div class="qhint">고정 운영비 = <b>청소·수건·소모품·인터넷</b> 등 매달 나가는 돈. 모르면 330,000 그대로.</div>
-        <div class="qhint">목표 예약률 = 같은 건물·주변 경쟁 매물 예약률을 보고 <b>80~90%</b>. 확신 없으면 80%.</div>
+        <label class="fl">
+          <span class="lab">목표 예약률</span>
+          <div class="fieldm"><input class="inp" id="pOcc" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="90"><span class="suf">%</span></div>
+        </label>
+        <div class="qhint">목표 예약률 = 같은 건물·주변 경쟁 매물의 <b>예약 확인 매물 비율</b>을 보고 <b>80~90%</b>. 확신 없으면 80%.</div>
         <input type="range" id="occRange" min="50" max="100" step="1" value="90"
                style="width:100%; accent-color:#1E5C4C; margin:2px 0 0">
         <div class="note" id="occHint">목표 예약률 90% · 보수 시나리오는 80% 고정입니다.</div>
@@ -503,13 +545,13 @@
 
       <!-- ===== results ===== -->
       <div class="card" id="resultCard">
-        <h2>실시간 결과 <span class="tag" id="resTag">4주 매출 기준</span></h2>
+        <h2>실시간 결과 <span class="tag" id="resTag">월환산 매출 기준</span></h2>
 
         <div class="verdict" id="verdict">
           <div class="emo">✏️</div>
           <div>
             <div class="vt" id="vTitle">예상 매출을 입력해 주세요</div>
-            <div class="vd" id="vDesc">4주 가격(또는 1주 단가)을 넣으면 순수익·BEP·판정이 바로 나옵니다.</div>
+            <div class="vd" id="vDesc">4주 가격(또는 1주 단가)을 넣으면 세전 순수익·BEP 예약률·회수·판정이 바로 나옵니다.</div>
           </div>
         </div>
 
@@ -530,38 +572,65 @@
 
         <div class="metrics">
           <div class="metric">
-            <div class="ml">BEP 1일 단가</div>
-            <div class="mv" id="mBepDay">—</div>
-            <div class="ms">풀가동 기준</div>
+            <div class="ml">BEP 예약률</div>
+            <div class="mv" id="mBepRate">—</div>
+            <div class="ms" id="mBepRateSub">50% 이하면 통과</div>
           </div>
           <div class="metric">
-            <div class="ml">BEP 1주 단가</div>
-            <div class="mv" id="mBepWeek">—</div>
-            <div class="ms">풀가동 기준</div>
+            <div class="ml">손익분기 월매출 (BEP)</div>
+            <div class="mv" id="mBepRev">—</div>
+            <div class="ms">고정비 ÷ (1 − 수수료율 − 변동비율)</div>
           </div>
           <div class="metric">
-            <div class="ml">세팅비 회수</div>
+            <div class="ml">세팅비 회수 (보수 80%)</div>
             <div class="mv" id="mPayback">—</div>
-            <div class="ms">보수 80% 기준</div>
+            <div class="ms">목표 12개월 이내</div>
           </div>
           <div class="metric">
-            <div class="ml">연 수익률</div>
-            <div class="mv" id="mAnnual">—</div>
-            <div class="ms" id="mAnnualSub">보증금+세팅비 대비</div>
+            <div class="ml">초기 비용 전체 회수</div>
+            <div class="mv" id="mPaybackAll">—</div>
+            <div class="ms">중개보수·수리비·초기 공실 포함</div>
+          </div>
+          <div class="metric">
+            <div class="ml">ROI — 세팅비 대비</div>
+            <div class="mv" id="mRoiSetup">—</div>
+            <div class="ms">세전 순수익(80%) × 12 ÷ 세팅비</div>
+          </div>
+          <div class="metric">
+            <div class="ml">ROI — 보증금 제외 초기비용</div>
+            <div class="mv" id="mRoiOutlay">—</div>
+            <div class="ms">세전 순수익(80%) × 12 ÷ 초기비용</div>
+          </div>
+          <div class="metric">
+            <div class="ml">ROI — 총투입자금</div>
+            <div class="mv" id="mRoiTotal">—</div>
+            <div class="ms">보증금 포함 · 세전 순수익(80%) × 12 ÷ 총투입</div>
+          </div>
+          <div class="metric">
+            <div class="ml">월환산 매출</div>
+            <div class="mv" id="mRevMonth">—</div>
+            <div class="ms" id="mRevMonthSub">28일 매출 × 30.4/28</div>
           </div>
         </div>
 
         <div class="breakdown" id="breakdown">
-          <div class="bdrow"><span>월 예상 매출</span><span class="bv" id="bRevenue">—</span></div>
+          <div class="bdrow"><span>28일(4주) 매출</span><span class="bv" id="bW4">—</span></div>
+          <div class="bdrow"><span>월환산 매출 <span style="font-size:11px;color:var(--muted);font-weight:600">× 30.4/28</span></span><span class="bv" id="bRevMonth">—</span></div>
+          <div class="bdrow"><span>월 매출 (목표 예약률)</span><span class="bv" id="bRevenue">—</span></div>
           <div class="bdrow"><span>플랫폼 수수료 <span id="bFeeRate" style="font-size:11px;color:var(--muted);font-weight:600"></span></span><span class="bv" id="bFee">—</span></div>
-          <div class="bdrow"><span>고정 운영비</span><span class="bv" id="bOp">—</span></div>
+          <div class="bdrow"><span>수수료 차감 매출</span><span class="bv" id="bAfterFee">—</span></div>
+          <div class="bdrow"><span>변동비 <span id="bVarRate" style="font-size:11px;color:var(--muted);font-weight:600"></span></span><span class="bv" id="bVar">—</span></div>
           <div class="bdrow"><span>월세</span><span class="bv" id="bRent">—</span></div>
           <div class="bdrow"><span>관리비</span><span class="bv" id="bMaint">—</span></div>
-          <div class="bdrow total"><span>월 순수익 (목표 기준)</span><span class="bv" id="bProfit">—</span></div>
+          <div class="bdrow"><span>통신·인터넷 등</span><span class="bv" id="bOther">—</span></div>
+          <div class="bdrow"><span>고정비 합계</span><span class="bv" id="bFixed">—</span></div>
+          <div class="bdrow"><span>초기 투자 — 보증금 제외</span><span class="bv" id="bOutlay">—</span></div>
+          <div class="bdrow"><span>총투입자금 (보증금 포함)</span><span class="bv" id="bInvest">—</span></div>
+          <div class="bdrow total"><span>세전 순수익 (목표 기준)</span><span class="bv" id="bProfit">—</span></div>
         </div>
 
         <button class="btn primary" id="saveBtn" type="button" style="margin-top:15px">⭐ 비교함에 저장</button>
-        <div class="note">판정 기준 — 보수 80% 월 순수익 <b>50만 원 이상 🟢 추천</b> · <b>25만~50만 원 🟡 조건 협상</b> · <b>25만 원 미만 🔴 패스</b><br>숫자가 헷갈리면 <b>맨 아래 1:1 매물 검수</b>로 넘기셔도 됩니다.</div>
+        <div class="note">판정 순서 — ① 전대차 동의 '거절'·법적 운영 '불가' → <b>즉시 불가(필수 탈락)</b> ② BEP 예약률 50% 초과 → <b>조건 조정</b> ③ 보수 80% 세전 순수익 0 이하 → <b>재검토</b> ④ 세팅비 회수 12개월 초과 → <b>조건 조정</b> ⑤ 모두 통과 → <b>진행 검토</b><br>세금·대출 이자·감가상각은 넣지 않았습니다. 계산 시트(구글 스프레드시트)와 같은 공식이에요.</div>
       </div>
 
       <!-- ===== compare ===== -->
@@ -575,9 +644,9 @@
                 <tr>
                   <th>매물</th>
                   <th>보수 80%</th>
-                  <th>BEP 1주</th>
-                  <th>회수</th>
-                  <th>연수익률</th>
+                  <th>BEP 예약률</th>
+                  <th>세팅비 회수</th>
+                  <th>총투입 ROI</th>
                   <th>판정</th>
                   <th></th>
                 </tr>
@@ -592,55 +661,89 @@
 
     <!-- ================= TAB 2 ================= -->
     <section class="tabpage" id="tab-check">
-      <div class="banner" id="warnBanner">🚨 하나라도 해당되면 패스 권장!<br><span style="font-weight:600; font-size:12px; opacity:.92">돈을 주고 고쳐도 안 되는 결함입니다. 아까운 임장 시간을 아끼세요.</span></div>
+      <div class="banner" id="warnBanner">🚨 필수 탈락 조건에 해당해요 — 즉시 거름!<br><span style="font-weight:600; font-size:12px; opacity:.92">필수 탈락 조건은 하나라도 걸리면 점수와 상관없이 그 자리에서 접습니다.</span></div>
 
       <div class="card">
-        <h2>주택 절대 거르는 5가지</h2>
+        <h2>1단계 · 필수 탈락 조건 7개 <span class="tag">하나라도 X면 즉시 거름</span></h2>
         <div id="flags">
           <div class="flag" data-i="0">
             <div class="box"></div>
-            <div><div class="ft">① 방이 너무 작아 침대가 안 들어감</div><div class="fd">더블베드도 안 되고, 최소 싱글조차 어려운 방</div></div>
+            <div><div class="ft">T1 · 전대차 동의 거절</div><div class="fd">임대인이 전대(재임대)에 동의하지 않으면 X</div></div>
           </div>
           <div class="flag" data-i="1">
             <div class="box"></div>
-            <div><div class="ft">② 꿉꿉함·습기, 벌레 흔적</div><div class="fd">바퀴벌레·개미약 트랩, 벌레 사체·배설물 흔적</div></div>
+            <div><div class="ft">T2 · 법적 운영 불가</div><div class="fd">등록 불가 유형(무허가·근생 등)·위반건축물 시정명령 대상·관리규정 단기임대 금지면 X. 일반 위반 표기는 특약·리스크 확인 후 조건부(특약 ⑤)</div></div>
           </div>
           <div class="flag" data-i="2">
             <div class="box"></div>
-            <div><div class="ft">③ 누수 자국</div><div class="fd">천장·벽 곰팡이, 물얼룩, 도배 들뜸</div></div>
+            <div><div class="ft">T3 · 방 크기 — 침대가 안 들어감</div><div class="fd">모든 방에 더블(최소 싱글) 침대가 들어가지 않으면 X</div></div>
           </div>
           <div class="flag" data-i="3">
             <div class="box"></div>
-            <div><div class="ft">④ 샷시(이중창) 없음</div><div class="fd">단창이면 소음·결로·냉난방비 전부 손해</div></div>
+            <div><div class="ft">T4 · 냄새·습기·벌레 흔적</div><div class="fd">꿉꿉함·습기, 바퀴벌레·개미약 트랩·벌레 사체·배설물 흔적이 있으면 X</div></div>
           </div>
           <div class="flag" data-i="4">
             <div class="box"></div>
-            <div><div class="ft">⑤ 화장실·주방 상태 심각</div><div class="fd">타일 파손, 곰팡이, 배관 노후 — 리모델링 비용 폭탄</div></div>
+            <div><div class="ft">T5 · 누수 자국</div><div class="fd">천장·벽·창틀 곰팡이, 물얼룩, 도배 들뜸이 있으면 X</div></div>
+          </div>
+          <div class="flag" data-i="5">
+            <div class="box"></div>
+            <div><div class="ft">T6 · 샷시(이중창) 없음</div><div class="fd">단창이면 소음·결로·냉난방비 전부 손해 — 샷시가 없으면 X</div></div>
+          </div>
+          <div class="flag" data-i="6">
+            <div class="box"></div>
+            <div><div class="ft">T7 · 화장실·주방 상태 심각</div><div class="fd">수리 없이 세팅할 수 없을 정도(타일 파손·곰팡이·배관 노후)면 X</div></div>
           </div>
         </div>
         <div class="note">방문해서 <b>직접 본 것만</b> 체크하세요. 사진으로는 다 가려집니다.</div>
       </div>
 
       <div class="card">
-        <h2>추가 필수 확인</h2>
+        <h2>2단계 · 점수 10항목 <span class="tag">해당되면 O · 각 1점</span></h2>
         <div id="checks">
           <div class="flag" data-i="0">
             <div class="box"></div>
-            <div><div class="ft">건물 용도·관리규정 확인</div><div class="fd">근린생활시설(근생)도 단기임대가 가능합니다. 위반건축물 여부 자체는 단기임대 가능 여부와 상관이 없어요. 계약 조건과 관리규정, 전대동의 가능 여부를 확인하세요.</div></div>
+            <div><div class="ft">1 · 건물 유형</div><div class="fd">집주인 거주 단독·상가주택·다가구 (오피스텔이면 준신축급) — 1순위 유형이면 O</div></div>
           </div>
           <div class="flag" data-i="1">
             <div class="box"></div>
-            <div><div class="ft">엘리베이터 없는 3층 이상</div><div class="fd">짐 옮기는 게스트·청소 동선에서 바로 불만이 나옴</div></div>
+            <div><div class="ft">2 · 방 구조</div><div class="fd">투룸 이상 O (1인 수요 지역은 오피스텔 선호, 원룸 주택은 가격 메리트 필수)</div></div>
           </div>
           <div class="flag" data-i="2">
             <div class="box"></div>
-            <div><div class="ft">서면 전대동의 특약 가능 여부</div><div class="fd">구두 동의는 나중에 분쟁이 되면 아무 의미 없음</div></div>
+            <div><div class="ft">3 · 층</div><div class="fd">엘리베이터가 있거나 1~2층 (옥상 사용·뷰 장점 예외) — 3층 이상·엘베 없음·예외 없음은 X</div></div>
           </div>
           <div class="flag" data-i="3">
             <div class="box"></div>
-            <div><div class="ft">주변 경쟁 매물 예약률</div><div class="fd">같은 건물·주변 등록 매물의 예약 상황을 플랫폼에서 직접 확인</div></div>
+            <div><div class="ft">4 · 전대동의 수준</div><div class="fd">구두 동의를 넘어 계약서 특약 한 줄을 받을 수 있는가 — 특약 기재 가능 O</div></div>
+          </div>
+          <div class="flag" data-i="4">
+            <div class="box"></div>
+            <div><div class="ft">5 · 임대 조건</div><div class="fd">네이버부동산 시세로 보고 감당 가능한가 (월세 5~10만 원 인상 협상 시 사전 수익률 분석 필수)</div></div>
+          </div>
+          <div class="flag" data-i="5">
+            <div class="box"></div>
+            <div><div class="ft">6 · 관리비</div><div class="fd">포함 항목이 명확하고 고정비와 겹치지 않는가 (세팅비는 최소화) — 항목 불명확 시 재확인</div></div>
+          </div>
+          <div class="flag" data-i="6">
+            <div class="box"></div>
+            <div><div class="ft">7 · 경쟁</div><div class="fd">같은 건물·주위 매물의 예약 확인 매물 비율이 내 매물을 받쳐주는가 — 주위보다 낮으면 재검토</div></div>
+          </div>
+          <div class="flag" data-i="7">
+            <div class="box"></div>
+            <div><div class="ft">8 · 수익성</div><div class="fd">최소 2주만 차도 월세를 낼 수 있는가 — BEP 예약률 50% 이하 (위 계산기에서 확인)</div></div>
+          </div>
+          <div class="flag" data-i="8">
+            <div class="box"></div>
+            <div><div class="ft">9 · 시설</div><div class="fd">큰 수리 없이 사진을 찍을 수 있고, 원상복구 범위가 협의되는가 — 수리비 과다면 X</div></div>
+          </div>
+          <div class="flag" data-i="9">
+            <div class="box"></div>
+            <div><div class="ft">10 · 위반 표기 대응</div><div class="fd">(일반 위반 표기가 있다면) 위치·면적을 확인하고 특약 ⑤를 넣을 수 있는가 — 표기 없음 또는 특약 가능 O</div></div>
           </div>
         </div>
+        <div class="note" id="scoreLine">O 개수 <b>0개 / 10</b> · 판정: 8개 이상 진행 · 6~7개 조건 협상 후 재검토 · 5개 이하 거름</div>
+        <div class="note">필수 탈락 조건을 모두 통과한 매물만 점수를 셉니다. 계산 시트 <b>2_매물_현장_체크리스트</b> 탭(30항목)과 같은 기준이에요.</div>
       </div>
 
       <div class="card">
@@ -697,10 +800,10 @@
 
       <div class="card">
         <h2>체크 포인트</h2>
-        <div class="bdrow"><span>구두 동의</span><span class="bv" style="color:#B93B2F">✕ 의미 없음</span></div>
+        <div class="bdrow"><span>구두 동의</span><span class="bv" style="color:#A9761A">△ 효력은 있지만 증명 어려움</span></div>
         <div class="bdrow"><span>문자·카톡 동의</span><span class="bv" style="color:#A9761A">△ 보조 자료</span></div>
-        <div class="bdrow"><span>계약서 특약</span><span class="bv" style="color:#0E7A52">✓ 이것만 인정</span></div>
-        <div class="note">부동산 중개로 진행한다면, 중개대상물 확인설명서에 전대 관련 내용이 기재되는지도 함께 확인하세요.</div>
+        <div class="bdrow"><span>계약서 특약</span><span class="bv" style="color:#0E7A52">✓ 가장 확실</span></div>
+        <div class="note">전대동의는 <b>민법상 임대차(전대)의 요건</b>이에요. 숙박업 인허가(공중위생관리법·관광진흥법)와 사업자등록은 별개로 확인하세요. 부동산 중개로 진행한다면 중개대상물 확인설명서에 전대 관련 내용이 기재되는지도 함께 확인하세요.</div>
       </div>
     </section>
 
@@ -875,14 +978,16 @@ var PLATS = { '33m2': 3.3, 'airbnb': 17.05, 'live': 3.3, 'booking': 19.25, 'zari
 var S = {
   name: '', type: '오피스텔(준신축)', parking: '있음', elevator: '있음',
   deposit: '', rent: '', maint: '', setup: '',
-  mode: '4w', w1: '', w4: '', mult: 4, lastEdit: '4w',
-  plat: '33m2', fee: '', op: 330000, occ: 90
+  other: 30000, varPer: 270000, broker: 30, repair: 50, vacDays: 14,
+  consent: '받음', legal: '가능',
+  mode: '4w', w1: '', w4: '', lastEdit: '4w',
+  plat: '33m2', fee: '', occ: 90
 };
 
 function loadState(){
   var saved = LS.get('calc', null);
   if (saved && typeof saved === 'object'){
-    for (var k in S){ if (saved.hasOwnProperty(k)) S[k] = saved[k]; }
+    for (var k in S){ if (saved.hasOwnProperty(k) && saved[k] !== undefined) S[k] = saved[k]; }
   }
   $('pName').value = S.name || '';
   $('pType').value = S.type;
@@ -890,18 +995,13 @@ function loadState(){
     var seg = key === 'parking' ? $('parkSeg') : $('elevSeg');
     [].forEach.call(seg.children, function(b){ b.classList.toggle('on', b.dataset.v === S[key]); });
   });
-  $('pDeposit').value = S.deposit;
-  $('pRent').value = S.rent;
-  $('pMaint').value = S.maint;
-  $('pSetup').value = S.setup;
-  $('pWeek1').value = S.w1;
-  $('pWeek4').value = S.w4;
-  $('pFee').value = S.fee;
-  $('pOp').value = S.op;
-  $('pOcc').value = S.occ;
+  var map = { pDeposit:'deposit', pRent:'rent', pMaint:'maint', pSetup:'setup', pWeek1:'w1', pWeek4:'w4',
+              pFee:'fee', pOcc:'occ', pOther:'other', pVar:'varPer', pBroker:'broker', pRepair:'repair', pVacDays:'vacDays' };
+  for (var id in map){ $(id).value = (S[map[id]] === undefined || S[map[id]] === null) ? '' : S[map[id]]; }
+  $('pConsent').value = S.consent || '받음';
+  $('pLegal').value = S.legal || '가능';
   $('occRange').value = Math.min(100, Math.max(50, S.occ || 90));
   setSeg('modeSeg', S.mode);
-  setSeg('multSeg', String(S.mult));
   setPlat(S.plat);
   syncSetupChips();
   toggleMode();
@@ -926,50 +1026,60 @@ function syncSetupChips(){
 function toggleMode(){
   var is4 = S.mode === '4w';
   if (is4 && !$('pWeek4').value && $('pWeek1').value){
-    S.w4 = String(Math.round(nv('pWeek1') * S.mult)); $('pWeek4').value = S.w4;
+    S.w4 = String(Math.round(nv('pWeek1') * 4)); $('pWeek4').value = S.w4;
   }
   if (!is4 && !$('pWeek1').value && $('pWeek4').value){
-    S.w1 = String(Math.round(nv('pWeek4') / S.mult)); $('pWeek1').value = S.w1;
+    S.w1 = String(Math.round(nv('pWeek4') / 4)); $('pWeek1').value = S.w1;
   }
   $('w4Field').style.display = is4 ? 'block' : 'none';
   $('w1Field').style.display = is4 ? 'none' : 'block';
   $('w4Hint').style.display = is4 ? 'flex' : 'none';
   $('w1Hint').style.display = is4 ? 'none' : 'flex';
-  $('resTag').textContent = '4주 매출 기준';
+  $('resTag').textContent = '월환산 매출 기준';
   calc();
 }
 
 /* =====================================================================
-   CALC
+   CALC — 계산 시트(1_매물_수익률_계산기)와 같은 공식
+   월환산 매출 = 28일(4주) 매출 × 30.4/28
+   세전 순수익 = 수수료 차감 매출 − 변동비(예약 1건당 × 30.4/28 × 예약률) − 고정비
+   손익분기 월매출 = 고정비 ÷ (1 − 수수료율 − 변동비율), BEP 예약률 = BEP 월매출 ÷ 월환산 매출
    ===================================================================== */
 function calc(){
-  var mult = S.mult;
   var w1 = nv('pWeek1'), w4 = nv('pWeek4');
-  if (S.lastEdit === '1w'){ w4 = Math.round(w1 * mult); }
-  else if (S.lastEdit === '4w' && w1 === 0 && w4 > 0){ w1 = Math.round(w4 / mult); }
+  if (S.lastEdit === '1w'){ w4 = Math.round(w1 * 4); }
+  else if (S.lastEdit === '4w' && w1 === 0 && w4 > 0){ w1 = Math.round(w4 / 4); }
 
   var fee = feeRate();
   var rentW = nv('pRent') * 10000;
   var maintW = nv('pMaint') * 10000;
   var depositW = nv('pDeposit') * 10000;
   var setupW = nv('pSetup') * 10000;
-  var opW = nv('pOp');
+  var otherW = nv('pOther');
+  var varPer = nv('pVar');
+  var brokerW = nv('pBroker') * 10000;
+  var repairW = nv('pRepair') * 10000;
+  var vacDays = nv('pVacDays');
   var occT = Math.min(1, Math.max(0, (parseFloat($('pOcc').value) || 90) / 100));
 
-  var fixed = opW + rentW + maintW;
-  var profit = function(o){ return w4 * o * (1 - fee) - fixed; };
-
   var hasSales = w4 > 0;
+  var revMonth = w4 * 30.4 / 28;                 // 월환산 매출
+  var varRate = hasSales ? varPer / w4 : 0;      // 변동비율 (예약 1건당 ÷ 28일 매출)
+  var fixed = rentW + maintW + otherW;           // 고정비 합계
+
+  var profit = function(o){
+    return revMonth * o * (1 - fee) - varPer * (30.4 / 28 * o) - fixed;
+  };
 
   /* --- linked info --- */
-  if (S.mode === '4w'){
-    $('linkInfo').innerHTML = hasSales
-      ? '1주 단가 환산 <b>' + won(w4 / mult) + '</b> · 4주 합계 <b>' + won(w4) + '</b> 기준'
-      : '1주 단가 ×' + mult + ' 로 4주 매출을 계산합니다.';
+  if (hasSales){
+    if (S.mode === '4w'){
+      $('linkInfo').innerHTML = '1주 단가 환산 <b>' + won(w4 / 4) + '</b> · 28일(4주) 매출 <b>' + won(w4) + '</b> → 월환산 <b>' + won(revMonth) + '</b> (× 30.4/28)';
+    } else {
+      $('linkInfo').innerHTML = '1주 ' + won(w1) + ' × 4 = 28일(4주) 매출 <b>' + won(w4) + '</b> → 월환산 <b>' + won(revMonth) + '</b>';
+    }
   } else {
-    $('linkInfo').innerHTML = hasSales
-      ? '1주 ' + won(w1) + ' × ' + mult + ' = 4주 <b>' + won(w4) + '</b> 기준'
-      : '1주 단가를 입력하면 4주 매출로 환산합니다.';
+    $('linkInfo').innerHTML = '28일(4주) 매출 × 30.4/28 = 월환산 매출. 월세·관리비 같은 고정비는 30.4일 기준으로 비교합니다.';
   }
 
   /* --- occupancy label --- */
@@ -986,70 +1096,104 @@ function calc(){
   });
 
   /* --- BEP --- */
-  var bep4 = fee < 1 ? fixed / (1 - fee) : Infinity;
-  var bepWeek = bep4 / mult;
-  var bepDay = bep4 / (mult * 7);
-  $('mBepDay').textContent = isFinite(bepDay) && fixed > 0 ? won(Math.ceil(bepDay / 100) * 100) : '—';
-  $('mBepWeek').textContent = isFinite(bepWeek) && fixed > 0 ? won(Math.ceil(bepWeek / 1000) * 1000) : '—';
+  var denom = 1 - fee - varRate;
+  var bepRev = (hasSales && denom > 0) ? fixed / denom : Infinity;
+  var bepRate = (hasSales && isFinite(bepRev)) ? bepRev / revMonth : Infinity;
+  var bepOk = hasSales && isFinite(bepRate);
+  $('mBepRate').textContent = bepOk ? (bepRate * 100).toFixed(2) + '%' : '—';
+  $('mBepRateSub').textContent = bepOk ? (bepRate <= 0.5 ? '50% 이하 → 통과' : '50% 초과 → 조건 조정') : '50% 이하면 통과';
+  $('mBepRate').style.color = bepOk ? (bepRate <= 0.5 ? 'var(--good)' : 'var(--bad)') : '';
+  $('mBepRev').textContent = (hasSales && isFinite(bepRev)) ? won(bepRev) : '—';
 
-  /* --- payback --- */
-  if (pc > 0 && setupW > 0){
+  /* --- payback / ROI --- */
+  var vacCost = fixed * vacDays / 30.4;
+  var outlay = setupW + brokerW + repairW + vacCost;
+  var totalInvest = depositW + outlay;
+
+  if (hasSales && pc > 0 && setupW > 0){
     var m = setupW / pc;
     $('mPayback').textContent = (m < 10 ? m.toFixed(1) : Math.ceil(m)) + '개월';
-  } else if (setupW === 0){
+    $('mPayback').style.color = m <= 12 ? 'var(--good)' : 'var(--bad)';
+  } else if (hasSales && setupW === 0){
     $('mPayback').textContent = '세팅비 0';
-  } else {
+    $('mPayback').style.color = '';
+  } else if (hasSales){
     $('mPayback').textContent = '회수 불가';
-  }
-
-  /* --- annual return --- */
-  var invested = depositW + setupW;
-  if (hasSales && invested > 0){
-    var ar = (pt * 12 / invested) * 100;
-    $('mAnnual').textContent = (ar >= 0 ? '' : '-') + Math.abs(ar).toFixed(1) + '%';
-    $('mAnnualSub').textContent = '세팅비만 ' + (setupW > 0 ? ((pt * 12 / setupW) * 100).toFixed(1) + '%' : '—') + ' · 보증금+세팅비';
+    $('mPayback').style.color = 'var(--bad)';
   } else {
-    $('mAnnual').textContent = '—';
-    $('mAnnualSub').textContent = '보증금+세팅비 대비';
+    $('mPayback').textContent = '—';
+    $('mPayback').style.color = '';
   }
+  if (hasSales && pc > 0 && outlay > 0){
+    var ma = outlay / pc;
+    $('mPaybackAll').textContent = (ma < 10 ? ma.toFixed(1) : Math.ceil(ma)) + '개월';
+  } else {
+    $('mPaybackAll').textContent = '—';
+  }
+  function pct(v){ return (v >= 0 ? '' : '-') + Math.abs(v).toFixed(1) + '%'; }
+  $('mRoiSetup').textContent = (hasSales && pc > 0 && setupW > 0) ? pct(pc * 12 / setupW * 100) : '—';
+  $('mRoiOutlay').textContent = (hasSales && pc > 0 && outlay > 0) ? pct(pc * 12 / outlay * 100) : '—';
+  $('mRoiTotal').textContent = (hasSales && pc > 0 && totalInvest > 0) ? pct(pc * 12 / totalInvest * 100) : '—';
+  $('mRevMonth').textContent = hasSales ? won(revMonth) : '—';
+  $('mRevMonthSub').textContent = hasSales ? ('28일 ' + short(w4) + ' × 30.4/28') : '28일 매출 × 30.4/28';
 
   /* --- breakdown at target --- */
-  $('bRevenue').textContent = hasSales ? won(w4 * occT) : '—';
-  $('bFee').textContent = hasSales ? '-' + won(w4 * occT * fee) : '—';
+  $('bW4').textContent = hasSales ? won(w4) : '—';
+  $('bRevMonth').textContent = hasSales ? won(revMonth) : '—';
+  $('bRevenue').textContent = hasSales ? won(revMonth * occT) : '—';
+  $('bFee').textContent = hasSales ? '-' + won(revMonth * occT * fee) : '—';
   $('bFeeRate').textContent = hasSales ? '(' + (Math.round(fee * 10000) / 100) + '%)' : '';
-  $('bOp').textContent = '-' + won(opW);
+  $('bAfterFee').textContent = hasSales ? won(revMonth * occT * (1 - fee)) : '—';
+  $('bVar').textContent = hasSales ? '-' + won(varPer * (30.4 / 28) * occT) : '—';
+  $('bVarRate').textContent = hasSales ? '(예약 1건당 ' + won(varPer) + ' · ' + (varRate * 100).toFixed(2) + '%)' : '';
   $('bRent').textContent = '-' + won(rentW);
   $('bMaint').textContent = '-' + won(maintW);
+  $('bOther').textContent = '-' + won(otherW);
+  $('bFixed').textContent = '-' + won(fixed);
+  $('bOutlay').textContent = won(outlay);
+  $('bInvest').textContent = won(totalInvest);
   $('bProfit').textContent = hasSales ? won(pt) : '—';
   $('bProfit').style.color = hasSales && pt < 0 ? 'var(--bad)' : 'var(--brand)';
 
-  /* --- verdict --- */
+  /* --- verdict (계산 시트 1탭 C72와 같은 순서) --- */
   var v = $('verdict'), vt = $('vTitle'), vd = $('vDesc');
   v.className = 'verdict';
+  var consent = $('pConsent').value, legal = $('pLegal').value;
   if (!hasSales){
     v.classList.add('y');
     v.querySelector('.emo').textContent = '✏️';
     vt.textContent = '예상 매출을 입력해 주세요';
-    vd.textContent = '4주 가격(또는 1주 단가)을 넣으면 순수익·BEP·판정이 바로 나옵니다.';
-  } else if (pc >= 500000){
-    v.classList.add('g');
-    v.querySelector('.emo').textContent = '🟢';
-    vt.textContent = '진행 추천! 보수적(80%)으로도 월 ' + manwon(pc) + ' 남아요';
-    vd.textContent = '보수 80% 예약률에서도 월 ' + manwon(pc) + ' 남아요. 임장 가서 5대 거름망만 통과하면 바로 진행하세요.';
-  } else if (pc >= 250000){
-    v.classList.add('y');
-    v.querySelector('.emo').textContent = '🟡';
-    vt.textContent = '조건 협상 — 월세 ' + manwon(500000 - pc) + ' 이상 깎거나 렌트프리 필요';
-    vd.textContent = '보수 80%에서 월 ' + manwon(pc) + '. 이 조건 그대로는 아쉬워요. 월세 인하·렌트프리로 50만 원까지 올려 보세요.';
-  } else {
+    vd.textContent = '4주 가격(또는 1주 단가)을 넣으면 세전 순수익·BEP 예약률·회수·판정이 바로 나옵니다.';
+  } else if (consent === '거절' || legal === '불가'){
+    v.classList.add('r');
+    v.querySelector('.emo').textContent = '⛔';
+    vt.textContent = '즉시 불가 (필수 탈락) — ' + (consent === '거절' ? '전대차 동의 거절' : '법적 운영 불가');
+    vd.textContent = '점수와 상관없이 거릅니다. 전대차 동의는 민법상 임대인의 동의가 필요하고, 등록 불가 유형·시정명령·관리규정 금지는 조건으로 만회할 수 없습니다.';
+  } else if (denom <= 0){
     v.classList.add('r');
     v.querySelector('.emo').textContent = '🔴';
-    vt.textContent = pc < 0
-      ? '패스 권장! 보수적 기준 월 ' + manwon(Math.abs(pc)) + ' 적자'
-      : '패스 권장! 보수적 기준 월 ' + manwon(pc) + '뿐';
-    vd.textContent = pc < 0
-      ? '예약이 조금만 빠져도 바로 마이너스입니다. 협상으로도 메우기 어려운 매물이에요.'
-      : '청소·수리 변수 하나로 사라지는 금액이에요. 조건을 크게 바꾸지 않는 한 손해입니다.';
+    vt.textContent = '재검토 — 변동비율이 과다합니다';
+    vd.textContent = '수수료율 + 변동비율이 100%가 넘어 손익분기점이 계산되지 않습니다. 변동비·수수료를 확인하세요.';
+  } else if (pc <= 0){
+    v.classList.add('r');
+    v.querySelector('.emo').textContent = '🔴';
+    vt.textContent = '재검토 — 보수 80% 세전 순수익 ' + manwon(pc) + (pc < 0 ? ' (적자)' : '');
+    vd.textContent = '보수 80%에서 적자입니다. BEP 예약률 ' + (isFinite(bepRate) ? (bepRate * 100).toFixed(2) + '%' : '—') + ' · 월세 인하·렌트프리·4주 가격 조정을 먼저 보세요.';
+  } else if (bepRate > 0.5){
+    v.classList.add('y');
+    v.querySelector('.emo').textContent = '🟡';
+    vt.textContent = '조건 조정 — BEP 예약률 ' + (bepRate * 100).toFixed(2) + '% (50% 초과)';
+    vd.textContent = '최소 2주만 차도 월세를 낼 수 있어야 한다면(세전 순수익 ≥ 0) BEP 예약률이 50% 이하여야 합니다. 월세·관리비·통신비를 낮추거나 4주 가격을 조정하세요.';
+  } else if (setupW > 0 && setupW / pc > 12){
+    v.classList.add('y');
+    v.querySelector('.emo').textContent = '🟡';
+    vt.textContent = '조건 조정 — 세팅비 회수 ' + (setupW / pc).toFixed(1) + '개월 (12개월 초과)';
+    vd.textContent = 'BEP 예약률 ' + (bepRate * 100).toFixed(2) + '% · 보수 80% ' + manwon(pc) + '은 통과했지만 회수 기간이 길어요. 세팅비를 100~190만 원 안으로 줄여 보세요.';
+  } else {
+    v.classList.add('g');
+    v.querySelector('.emo').textContent = '🟢';
+    vt.textContent = '진행 검토 — BEP 예약률 ' + (bepRate * 100).toFixed(2) + ' · 80% 세전 순수익 ' + manwon(pc);
+    vd.textContent = '세팅비 회수 ' + (setupW > 0 ? (setupW / pc).toFixed(1) + '개월' : '—') + ' · 초기비용 회수 ' + (outlay > 0 ? (outlay / pc).toFixed(1) + '개월' : '—') + ' · 총투입 ROI ' + (totalInvest > 0 ? (pc * 12 / totalInvest * 100).toFixed(1) + '%' : '—') + '. 임장 가서 필수 탈락 조건만 통과하면 진행하세요.';
   }
 
   /* --- save button label --- */
@@ -1059,12 +1203,14 @@ function calc(){
 /* =====================================================================
    EVENTS
    ===================================================================== */
-['pName','pDeposit','pRent','pMaint','pSetup','pWeek1','pWeek4','pFee','pOp','pOcc'].forEach(function(id){
+['pName','pDeposit','pRent','pMaint','pSetup','pWeek1','pWeek4','pFee','pOcc','pOther','pVar','pBroker','pRepair','pVacDays'].forEach(function(id){
   $(id).addEventListener('input', function(){
     S.name = $('pName').value;
     S.deposit = $('pDeposit').value; S.rent = $('pRent').value; S.maint = $('pMaint').value;
     S.setup = $('pSetup').value; S.w1 = $('pWeek1').value; S.w4 = $('pWeek4').value;
-    S.fee = $('pFee').value; S.op = $('pOp').value;
+    S.fee = $('pFee').value; S.occ = $('pOcc').value;
+    S.other = $('pOther').value; S.varPer = $('pVar').value;
+    S.broker = $('pBroker').value; S.repair = $('pRepair').value; S.vacDays = $('pVacDays').value;
     if (id === 'pWeek1') S.lastEdit = '1w';
     if (id === 'pWeek4') S.lastEdit = '4w';
     if (id === 'pOcc'){
@@ -1075,6 +1221,9 @@ function calc(){
     saveState(); calc();
   });
 });
+
+$('pConsent').addEventListener('change', function(){ S.consent = this.value; saveState(); calc(); });
+$('pLegal').addEventListener('change', function(){ S.legal = this.value; saveState(); calc(); });
 
 $('occRange').addEventListener('input', function(){
   S.occ = parseInt(this.value, 10) || 90;
@@ -1101,14 +1250,6 @@ $('pType').addEventListener('change', function(){ S.type = this.value; saveState
 [].forEach.call($('modeSeg').children, function(b){
   b.addEventListener('click', function(){ S.mode = b.dataset.v; setSeg('modeSeg', S.mode); saveState(); toggleMode(); });
 });
-[].forEach.call($('multSeg').children, function(b){
-  b.addEventListener('click', function(){
-    S.mult = parseFloat(b.dataset.v); setSeg('multSeg', String(S.mult));
-    if (S.lastEdit === '1w'){ S.w4 = String(Math.round(nv('pWeek1') * S.mult)); $('pWeek4').value = S.w4; }
-    else { S.w1 = String(Math.round(nv('pWeek4') / S.mult)); $('pWeek1').value = S.w1; }
-    saveState(); calc();
-  });
-});
 
 /* =====================================================================
    SAVED COMPARISON
@@ -1124,14 +1265,18 @@ function renderSaved(){
   var best = rows.length ? rows[0].p80 : null;
   $('cmpBody').innerHTML = rows.map(function(r){
     var cls = (r.p80 === best && rows.length > 1) ? ' class="best"' : '';
-    var judge = r.p80 >= 500000 ? '🟢' : (r.p80 >= 250000 ? '🟡' : '🔴');
+    var code = r.code || (r.p80 >= 500000 ? '진행 검토' : (r.p80 >= 250000 ? '조건 조정' : '재검토'));
+    var emo = code === '즉시 불가' ? '⛔' : (code === '진행 검토' ? '🟢' : (code === '조건 조정' ? '🟡' : '🔴'));
+    var shortCode = code === '즉시 불가' ? '불가' : (code === '진행 검토' ? '진행' : (code === '조건 조정' ? '조정' : '재검토'));
+    var br = (r.bepRate === null || r.bepRate === undefined) ? '—' : (r.bepRate * 100).toFixed(1) + '%';
+    var roi = (r.roiTotal === null || r.roiTotal === undefined) ? '—' : r.roiTotal.toFixed(1) + '%';
     return '<tr' + cls + '>' +
       '<td><span class="nm">' + (r.name || '이름 없음') + '</span><span class="ty">' + r.type + '</span></td>' +
       '<td class="' + (r.p80 < 0 ? 'neg' : '') + '">' + short(r.p80) + '</td>' +
-      '<td>' + (r.bepWeek ? short(r.bepWeek) : '—') + '</td>' +
+      '<td>' + br + '</td>' +
       '<td>' + (r.payback ? r.payback : '—') + '</td>' +
-      '<td>' + (r.annual === null ? '—' : r.annual.toFixed(1) + '%') + '</td>' +
-      '<td style="font-size:14px">' + judge + '</td>' +
+      '<td>' + roi + '</td>' +
+      '<td style="font-size:13px">' + emo + ' ' + shortCode + '</td>' +
       '<td><button class="delx" data-del="' + r.id + '">✕</button></td>' +
       '</tr>';
   }).join('');
@@ -1147,25 +1292,38 @@ function renderSaved(){
 
 $('saveBtn').addEventListener('click', function(){
   var w4 = nv('pWeek4'); var w1 = nv('pWeek1');
-  if (S.lastEdit === '1w') w4 = Math.round(w1 * S.mult);
+  if (S.lastEdit === '1w') w4 = Math.round(w1 * 4);
   if (w4 <= 0){ toast('예상 매출을 먼저 입력해 주세요'); return; }
   var fee = feeRate();
-  var fixed = nv('pOp') + nv('pRent') * 10000 + nv('pMaint') * 10000;
-  var pt = w4 * (nv('pOcc') / 100) * (1 - fee) - fixed;
-  var p80 = w4 * 0.8 * (1 - fee) - fixed;
-  var bep4 = fee < 1 ? fixed / (1 - fee) : Infinity;
+  var fixed = nv('pRent') * 10000 + nv('pMaint') * 10000 + nv('pOther');
+  var varPer = nv('pVar');
+  var revMonth = w4 * 30.4 / 28;
+  var varRate = varPer / w4;
+  var occT = Math.min(1, Math.max(0, (parseFloat($('pOcc').value) || 90) / 100));
+  var profit = function(o){ return revMonth * o * (1 - fee) - varPer * (30.4 / 28 * o) - fixed; };
+  var p100 = profit(1), pt = profit(occT), p80 = profit(0.8);
+  var denom = 1 - fee - varRate;
+  var bepRev = denom > 0 ? fixed / denom : Infinity;
+  var bepRate = isFinite(bepRev) ? bepRev / revMonth : Infinity;
   var setupW = nv('pSetup') * 10000;
-  var invested = nv('pDeposit') * 10000 + setupW;
+  var outlay = setupW + nv('pBroker') * 10000 + nv('pRepair') * 10000 + fixed * nv('pVacDays') / 30.4;
+  var totalInvest = nv('pDeposit') * 10000 + outlay;
+  var consent = $('pConsent').value, legal = $('pLegal').value;
+  var code = '진행 검토';
+  if (consent === '거절' || legal === '불가') code = '즉시 불가';
+  else if (denom <= 0 || p80 <= 0) code = '재검토';
+  else if (bepRate > 0.5) code = '조건 조정';
+  else if (setupW > 0 && setupW / p80 > 12) code = '조건 조정';
   var payback = (p80 > 0 && setupW > 0) ? ((setupW / p80) < 10 ? (setupW / p80).toFixed(1) + '개월' : Math.ceil(setupW / p80) + '개월') : null;
-  var annual = invested > 0 ? (pt * 12 / invested) * 100 : null;
+  var roiTotal = (p80 > 0 && totalInvest > 0) ? (p80 * 12 / totalInvest) * 100 : null;
 
   saved.push({
     id: Date.now(),
     name: $('pName').value.trim(),
     type: S.type + (S.parking === '없음' ? ' · 주차없음' : ''),
-    w4: w4, p80: p80, pt: pt,
-    bepWeek: isFinite(bep4) && fixed > 0 ? bep4 / S.mult : 0,
-    payback: payback, annual: annual,
+    w4: w4, p80: p80, pt: pt, p100: p100,
+    bepRate: isFinite(bepRate) ? bepRate : null,
+    payback: payback, roiTotal: roiTotal, code: code,
     savedAt: new Date().toISOString()
   });
   LS.set('saved', saved);
@@ -1182,22 +1340,23 @@ $('clearBtn').addEventListener('click', function(){
 });
 
 /* =====================================================================
-   TAB 2 — CHECKS
+   TAB 2 — CHECKS (1단계 필수 탈락 7 / 2단계 점수 10)
    ===================================================================== */
-var flags = [false,false,false,false,false];
-var extra = [false,false,false,false];
+var flags = [false,false,false,false,false,false,false];
+var score = [false,false,false,false,false,false,false,false,false,false];
 var memo = '';
 
-function bindChecks(containerId, arr, cls){
+function bindChecks(containerId, arr, onGood){
   [].forEach.call($(containerId).children, function(el){
     var i = parseInt(el.dataset.i, 10);
-    el.classList.toggle('on', !!arr[i]);
-    el.classList.toggle('ok', false);
+    el.classList.toggle('on', !!arr[i] && !onGood);
+    el.classList.toggle('ok', !!arr[i] && !!onGood);
     el.addEventListener('click', function(){
       arr[i] = !arr[i];
-      el.classList.toggle('on', arr[i]);
+      if (onGood){ el.classList.toggle('ok', arr[i]); el.classList.remove('on'); }
+      else { el.classList.toggle('on', arr[i]); el.classList.remove('ok'); }
       persistChecks();
-      if (cls === 'flags') updateBanner();
+      if (onGood) updateScore(); else { updateBanner(); updateScore(); }
     });
   });
 }
@@ -1206,31 +1365,40 @@ function updateBanner(){
   $('warnBanner').classList.toggle('show', any);
   if (any) $('warnBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+function updateScore(){
+  var n = score.filter(Boolean).length;
+  var judge = flags.some(Boolean) ? '즉시 거름 (필수 탈락)' : (n >= 8 ? '진행' : (n >= 6 ? '조건 협상 후 재검토' : '거름'));
+  $('scoreLine').innerHTML = 'O 개수 <b>' + n + '개 / 10</b> · 판정: <b>' + judge + '</b> — 8개 이상 진행 · 6~7개 조건 협상 후 재검토 · 5개 이하 거름';
+}
 function persistChecks(){
-  LS.set('checks', { flags: flags, extra: extra, memo: $('imMemo').value });
+  LS.set('checks', { flags: flags, score: score, memo: $('imMemo').value });
 }
 
 function loadChecks(){
   var c = LS.get('checks', null);
   if (c){
-    if (Array.isArray(c.flags)) flags = c.flags;
-    if (Array.isArray(c.extra)) extra = c.extra;
+    if (Array.isArray(c.flags)) flags = c.flags.slice(0, 7);
+    if (Array.isArray(c.score)) score = c.score.slice(0, 10);
+    else if (Array.isArray(c.extra)) score = c.extra.slice(0, 10);
     memo = c.memo || '';
   }
+  while (flags.length < 7) flags.push(false);
+  while (score.length < 10) score.push(false);
   $('imMemo').value = memo;
-  bindChecks('flags', flags, 'flags');
-  bindChecks('checks', extra, 'extra');
+  bindChecks('flags', flags, false);
+  bindChecks('checks', score, true);
   updateBanner();
+  updateScore();
 }
 
 $('imMemo').addEventListener('input', persistChecks);
 $('resetCheck').addEventListener('click', function(){
   for (var i = 0; i < flags.length; i++){ flags[i] = false; }
-  for (var j = 0; j < extra.length; j++){ extra[j] = false; }
+  for (var j = 0; j < score.length; j++){ score[j] = false; }
   [].forEach.call($('flags').children, function(el){ el.classList.remove('on'); });
-  [].forEach.call($('checks').children, function(el){ el.classList.remove('on'); });
+  [].forEach.call($('checks').children, function(el){ el.classList.remove('ok'); el.classList.remove('on'); });
   $('imMemo').value = '';
-  updateBanner();
+  updateBanner(); updateScore();
   persistChecks();
   toast('체크와 메모를 초기화했어요');
 });
